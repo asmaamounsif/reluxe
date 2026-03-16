@@ -1,0 +1,311 @@
+{
+  "common": {
+    "premium_vintage": "PREMIUM VINTAGE & SECONDHAND",
+    "currency": "MAD",
+    "countdown": {
+      "next_drop": "PROCHAIN DROP",
+      "days": "Jours",
+      "hours": "Heures",
+      "minutes": "Minutes",
+      "seconds": "Secondes"
+    }
+  },
+  "nav": {
+    "home": "Accueil",
+    "collections": "Collections",
+    "men": "Homme",
+    "women": "Femme",
+    "kids": "Enfant",
+    "accessories": "Accessoires",
+    "tracking": "Suivi Commande",
+    "marquee": {
+      "free_shipping": "LIVRAISON GRATUITE",
+      "unique_pieces": "PIÈCES UNIQUES SEULEMENT",
+      "no_restock": "PAS DE RÉASSORT",
+      "cod": "PAIEMENT À LA LIVRAISON"
+    }
+  },
+  "footer": {
+    "desc": "Votre destination pour des pièces vintage premium au Maroc. Un héritage de luxe soigneusement sélectionné.",
+    "nav_title": "Navigation",
+    "catalog": "Catalogue",
+    "drops": "Drops",
+    "orders": "Mes Commandes",
+    "follow": "Nous suivre",
+    "delivery_info": "Livraison premium partout au Maroc 🇲🇦",
+    "location": "Casablanca, Maroc 🇲🇦",
+    "copyright": "© 2026 ReLuxe. Tous droits réservés."
+  },
+  "home": {
+    "hero": {
+      "location": "Casablanca, Maroc",
+      "title_a": "Une Seconde",
+      "title_b": "Vie.",
+      "subtitle": "Premium Vintage & Secondhand",
+      "limited": "ÉDITIONS TRÈS LIMITÉES.",
+      "btn_explore": "DÉCOUVRIR NOS COLLECTIONS",
+      "btn_whatsapp": "CONTACTEZ-NOUS SUR WHATSAPP",
+      "feature1_val": "100%",
+      "feature1_label": "Pièces Uniques",
+      "feature1_desc": "Sélectionnée avec soin",
+      "feature2_val": "24h",
+      "feature2_label": "Confirmation",
+      "feature2_desc": "Validation express",
+      "feature3_val": "PAL",
+      "feature3_label": "Paiement Livraison",
+      "feature3_desc": "Cash à la réception"
+    },
+    "feature_grid": {
+      "title": "Une sélection intemporelle pour vous démarquer.",
+      "men_desc": "Vestes, chemises & workwear vintage",
+      "women_desc": "Robes, tailleurs & luxe seconde main",
+      "acc_desc": "Sacs, casquettes & raretés",
+      "view_all": "LE CATALOGUE COMPLET"
+    },
+    "drops": {
+      "title_html": "Arrivées en <span class=\"text-secondary\">éditions limitées.</span>",
+      "p1": "Comme pour les sneakers, nos collections arrivent par <strong class=\"text-foreground\">drops</strong>. Une date, une sélection, des pièces uniques.",
+      "p2": "Une fois le drop lancé, le premier arrivé est le premier servi. Suivez-nous pour ne rien manquer."
+    },
+    "about": {
+      "subtitle": "NOTRE HISTOIRE",
+      "title": "Le Vintage, <br /><span class=\"text-secondary italic\">Réinventé.</span>",
+      "p1": "Chez <strong class=\"font-serif uppercase tracking-wider text-2xl\">ReLuxe</strong>, on ne vend pas de simples vêtements. On offre des <span class=\"text-secondary font-black\">pièces d'histoire</span> — des articles uniques, de grandes maisons et de marques premium, dans un état de conservation exceptionnel.",
+      "p2": "Chaque pièce que vous trouvez ici est <strong class=\"font-serif italic text-primary\">unique</strong>. Pas de stock caché, pas de réapprovisionnement possible. Quand c'est parti, c'est parti pour toujours. C'est l'essence même du vintage de luxe.",
+      "p3": "Notre concept est simple : nous curatons mondialement des pièces rares — de la haute couture aux incontournables du streetwear — pour vous proposer l'apogée de la mode circulaire.",
+      "image_badge": "Selection Heritage",
+      "image_title": "Authenticité Garanti"
+    },
+    "how_it_works": {
+      "title": "L'Expérience ReLuxe",
+      "subtitle": "De la découverte à la livraison, votre parcours premium.",
+      "step1_title": "Sélection",
+      "step1_desc": "Explorez nos pièces uniques triées sur le volet.",
+      "step2_title": "Le Drop",
+      "step2_desc": "Soyez prêts pour le lancement hebdomadaire.",
+      "step3_title": "Commande",
+      "step3_desc": "Réservez votre pépite en quelques clics.",
+      "step4_title": "Confirmation",
+      "step4_desc": "Validation rapide par nos experts.",
+      "step5_title": "Livraison",
+      "step5_desc": "Paiement à la réception partout au Maroc."
+    },
+    "featured": {
+      "subtitle": "La Sélection du Moment",
+      "title": "Pièces à Saisir.",
+      "explore": "Explorer tout le catalogue",
+      "empty": "Aucune pièce disponible pour le moment"
+    },
+    "cta": {
+      "subtitle": "ReLuxe — Vintage Premium",
+      "title": "Ne manquez pas<br />le prochain drop.",
+      "desc": "Les plus belles pièces partent en quelques minutes. Rejoignez notre communauté pour être averti en avant-première.",
+      "btn": "REJOINDRE LE GROUPE",
+      "catalog_btn": "VOIR LE CATALOGUE",
+      "whatsapp": "WhatsApp Direct",
+      "badges": {
+        "authentic": "Pièces Authentiques",
+        "delivery": "Livraison Maroc",
+        "cod": "Paiement à la livraison"
+      }
+    }
+  },
+  "wishlist": {
+    "title": "Coup de Cœur",
+    "empty": "Votre liste est vide",
+    "add_hint": "Ajoutez des articles pour les retrouver ici.",
+    "remove": "Retirer",
+    "view_product": "Voir le produit",
+    "toast": {
+      "error": "Impossible de mettre à jour les favoris.",
+      "network_error": "Erreur réseau lors de la mise à jour des favoris."
+    }
+  },
+  "product": {
+    "sold": "Vendu",
+    "unique": "Unique",
+    "archived": "Archivé",
+    "add_to_cart": "Ajouter au panier",
+    "add": "Ajouter",
+    "view": "Voir",
+    "see_product": "Voir {{name}}",
+    "fav_add": "Ajouter aux favoris",
+    "fav_remove": "Retirer des favoris"
+  },
+  "product_detail": {
+    "not_found_title": "Trésor introuvable",
+    "return_catalog": "Retour au catalogue",
+    "archived": "Archivé",
+    "unique_piece": "Pièce Unique",
+    "selection": "Selection",
+    "sold_out": "SOLD OUT",
+    "premium_collection": "Premium Collection",
+    "attributes": {
+      "size": "Taille",
+      "condition": "Condition",
+      "condition_value": "Excellent — Vintage Certifié",
+      "material": "Matériau",
+      "material_value": "Premium"
+    },
+    "curator_notes": "Notes du Curateur",
+    "actions": {
+      "already_adopted": "Déjà adopté",
+      "grab_piece": "Saisir cette pièce unique",
+      "order_whatsapp": "Commander par WhatsApp",
+      "order_msg": "Bonjour, je souhaite commander : {{name}} (Ref: {{id}})"
+    },
+    "badges": {
+      "delivery_title": "Livraison 48H",
+      "delivery_desc": "Partout au Maroc par porteur de confiance.",
+      "payment_title": "Paiement Garanti",
+      "payment_desc": "Payez cash à la livraison après vérification."
+    },
+    "social_proof": "Rejoignez @sb_outlet_dv sur Instagram"
+  },
+  "cart": {
+    "title": "Votre Panier",
+    "empty": "Votre coffre est vide",
+    "empty_desc": "Trouvez la pièce unique qui manque à votre collection parmi nos archives premium.",
+    "browse": "Voir la collection",
+    "selection": "Sélection",
+    "items_selected": "{{count}} pièce(s) sélectionnée(s)",
+    "remove": "Supprimer",
+    "size": "Taille :",
+    "badges": {
+      "fast_delivery": "Livraison Rapide",
+      "authenticity": "Authenticité Garantie",
+      "secure": "Procédure de commande 100% sécurisée"
+    },
+    "summary": "Récapitulatif",
+    "subtotal": "Sous-total",
+    "delivery_est": "Estimation Livraison",
+    "free_delivery": "Gratuite",
+    "total": "Total Final",
+    "tax_included": "Taxes incluses",
+    "checkout_btn": "Payer à la livraison",
+    "continue_shopping": "Continuer mes achats",
+    "toast": {
+      "added": "Produit ajouté au panier",
+      "removed": "Produit retiré du panier",
+      "unavailable": "Ce produit n'est plus disponible",
+      "already_in_cart": "Ce produit est déjà dans votre panier"
+    }
+  },
+  "checkout": {
+    "title": "Détails de Livraison",
+    "subtitle": "Finalisation",
+    "form": {
+      "name_label": "Nom Complet",
+      "name_placeholder": "VOTRE NOM",
+      "name_error": "Nom requis",
+      "phone_label": "Numéro Mobile",
+      "phone_placeholder": "06XXXXXXXX",
+      "phone_error": "Numéro marocain invalide",
+      "city_label": "Ville",
+      "city_placeholder": "VILLE",
+      "city_error": "Ville requise",
+      "address_label": "Adresse de livraison",
+      "address_placeholder": "N°, RUE, APPARTEMENT...",
+      "address_error": "Adresse requise"
+    },
+    "payment_confidential": "Paiement confidentiel\nà la réception",
+    "processing": "Traitement...",
+    "confirm_btn": "Confirmer la pièce",
+    "success_msg": "Votre commande a été envoyée avec succès !",
+    "error_msg": "Erreur lors de la validation. Veuillez réessayer.",
+    "summary": {
+      "title": "Votre Sélection",
+      "subtotal": "Sous-total",
+      "delivery_est": "Frais de port (Maroc)",
+      "free": "Gratuit",
+      "total": "Total Final",
+      "payment_method": "Paiement à la livraison"
+    },
+    "badges": {
+      "premium_delivery": "Livraison Premium",
+      "premium_delivery_desc": "Vérifiez l'article à l'arrivée avant de payer l'agent de livraison."
+    },
+    "return_cart": "Retour à mon panier"
+  },
+  "catalog": {
+    "title_default": "La Collection",
+    "title_fallback": "Catalogue",
+    "sort": {
+      "newest": "Nouveautés",
+      "price_asc": "Prix croissant",
+      "price_desc": "Prix décroissant"
+    },
+    "eyebrow": "Archives Premium · ReLuxe",
+    "all": "Tout",
+    "items_count": "{{count}} pièce(s)",
+    "empty": {
+      "title": "Bientôt disponible",
+      "desc": "Aucune pièce disponible dans cette catégorie pour le moment.",
+      "btn": "Voir toute la collection"
+    }
+  },
+  "tracking": {
+    "subtitle": "Suivi Premium",
+    "title_a": "Mes",
+    "title_b": "Commandes.",
+    "desc": "Entrez le numéro de téléphone utilisé lors de votre commande pour suivre l'état de la livraison en temps réel.",
+    "input_placeholder": "Ex: 0612345678",
+    "btn_track": "Suivre",
+    "loading": "Recherche de vos pépites...",
+    "not_found": {
+      "title": "Commande introuvable",
+      "desc": "Nous n'avons trouvé aucune commande correspondant à ce numéro. Vérifiez votre numéro ou contactez-nous.",
+      "btn": "Continuer le shopping"
+    },
+    "history_title": "Votre Historique",
+    "orders_count": "{{count}} commande(s)",
+    "order_item": {
+      "current_status": "Statut Actuel",
+      "date": "Date",
+      "articles": "Articles",
+      "shipping_address": "Adresse de livraison",
+      "delivery": "Livraison",
+      "total": "Total",
+      "payment_method": "Paiement à la réception",
+      "brand_fallback": "Marque",
+      "item_fallback": "Article introuvable"
+    },
+    "status": {
+      "pending": "En attente de validation",
+      "confirmed": "Commande Confirmée",
+      "shipped": "En cours de livraison",
+      "delivered": "Commande Livrée",
+      "unknown": "Inconnu"
+    },
+    "stepper": {
+      "pending": "Attente",
+      "confirmed": "Confirmée",
+      "shipped": "En cours",
+      "delivered": "Livrée"
+    }
+  },
+  "drops": {
+    "eyebrow": "Événements",
+    "title": "Drops",
+    "notify_title": "Ne manquez aucun drop",
+    "notify_desc": "Inscrivez-vous pour être alerté dès qu'un nouveau drop est lancé.",
+    "notify_placeholder": "Email ou téléphone",
+    "notify_btn": "M'alerter",
+    "notify_success": "Vous serez notifié lors du prochain drop !"
+  },
+  "admin": {
+    "toast": {
+      "product_added": "Article ajouté avec succès",
+      "product_add_error": "Erreur lors de l'ajout",
+      "product_updated": "Article mis à jour",
+      "product_update_error": "Erreur lors de la mise à jour",
+      "product_deleted": "Article supprimé",
+      "product_delete_error": "Erreur lors de la suppression",
+      "order_updated": "Statut mis à jour",
+      "order_update_error": "Erreur lors de la mise à jour",
+      "order_deleted": "Commande supprimée",
+      "order_delete_error": "Erreur lors de la suppression",
+      "network_error": "Erreur réseau"
+    }
+  }
+}

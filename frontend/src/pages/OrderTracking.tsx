@@ -1,15 +1,24 @@
 import { useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
 import { useOrders } from '@/contexts/OrderContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Search, Package, Clock, CheckCircle, Truck, PackageCheck, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Order, OrderStatus } from '@/types';
+import { useTranslation } from 'react-i18next';
+
+const formatPhone = (val: string) => {
+  let cleaned = val.replace(/[^\d+]/g, '');
+  if (cleaned.startsWith('+212')) {
+    return `+212 ${cleaned.slice(4).replace(/\D/g, '').replace(/(.{2})(?=\d)/g, '$1 ')}`.trim();
+  }
+  return cleaned.replace(/\D/g, '').replace(/(.{2})(?=\d)/g, '$1 ').trim();
+};
 
 const OrderTracking = () => {
+  const { t, i18n } = useTranslation();
   const { fetchOrdersByPhone } = useOrders();
   const [searchParams] = useSearchParams();
   const [phone, setPhone] = useState(searchParams.get('phone') || '');
@@ -46,7 +55,7 @@ const OrderTracking = () => {
     switch (status) {
       case 'pending':
         return {
-          label: 'En attente de validation',
+          label: t('tracking.status.pending'),
           color: 'text-amber-500',
           bg: 'bg-amber-500/10',
           border: 'border-amber-500/20',
@@ -55,7 +64,7 @@ const OrderTracking = () => {
         };
       case 'confirmed':
         return {
-          label: 'Commande Confirmée',
+          label: t('tracking.status.confirmed'),
           color: 'text-blue-500',
           bg: 'bg-blue-500/10',
           border: 'border-blue-500/20',
@@ -64,7 +73,7 @@ const OrderTracking = () => {
         };
       case 'shipped':
         return {
-          label: 'En cours de livraison',
+          label: t('tracking.status.shipped'),
           color: 'text-purple-500',
           bg: 'bg-purple-500/10',
           border: 'border-purple-500/20',
@@ -73,7 +82,7 @@ const OrderTracking = () => {
         };
       case 'delivered':
         return {
-          label: 'Commande Livrée',
+          label: t('tracking.status.delivered'),
           color: 'text-emerald-500',
           bg: 'bg-emerald-500/10',
           border: 'border-emerald-500/20',
@@ -82,7 +91,7 @@ const OrderTracking = () => {
         };
       default:
         return {
-          label: 'Inconnu',
+          label: t('tracking.status.unknown'),
           color: 'text-muted-foreground',
           bg: 'bg-muted',
           border: 'border-border',
@@ -100,12 +109,12 @@ const OrderTracking = () => {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
           >
-            <p className="text-secondary font-black text-[11px] uppercase tracking-[0.4em] mb-4">Suivi Premium</p>
+            <p className="text-secondary font-black text-[11px] uppercase tracking-[0.4em] mb-4">{t('tracking.subtitle')}</p>
             <h1 className="font-display text-5xl md:text-7xl font-black italic tracking-tighter mb-8 leading-[0.9]">
-              Mes <br />Commandes.
+              {t('tracking.title_a')} <br />{t('tracking.title_b')}
             </h1>
             <p className="font-medium text-muted-foreground max-w-lg mx-auto mb-10 text-lg">
-              Entrez le numéro de téléphone utilisé lors de votre commande pour suivre l'état de la livraison en temps réel.
+              {t('tracking.desc')}
             </p>
           </motion.div>
 
@@ -117,17 +126,18 @@ const OrderTracking = () => {
             className="flex flex-col sm:flex-row items-center gap-3 w-full max-w-lg mx-auto"
           >
             <Input
-              placeholder="Ex: 0612345678"
+              placeholder={t('tracking.input_placeholder')}
               value={phone}
-              onChange={e => setPhone(e.target.value)}
-              className="flex-1 h-16 rounded-full px-8 text-lg text-center sm:text-left border-black/10 focus-visible:ring-secondary focus-visible:ring-offset-0 placeholder:uppercase placeholder:text-xs placeholder:tracking-[0.2em] font-medium shadow-sm"
+              onChange={e => setPhone(formatPhone(e.target.value))}
+              className="flex-1 h-16 rounded-full px-8 text-lg text-center sm:text-left border-black/10 focus-visible:ring-secondary focus-visible:ring-offset-0 placeholder:uppercase placeholder:text-xs placeholder:tracking-[0.2em] font-medium shadow-sm ltr:text-left rtl:text-right"
               autoFocus
+              dir="ltr"
             />
             <Button 
               type="submit" 
               className="w-full sm:w-auto h-16 rounded-full px-10 bg-black text-white hover:bg-black/90 uppercase font-black tracking-widest text-[11px] transition-transform hover:scale-105"
             >
-              Suivre <Search className="ml-2 h-4 w-4" />
+              {t('tracking.btn_track')} <Search className="ml-2 h-4 w-4 rtl:mr-2 rtl:ml-0" />
             </Button>
           </motion.form>
         </div>
@@ -144,8 +154,14 @@ const OrderTracking = () => {
                 exit={{ opacity: 0 }}
                 className="flex flex-col items-center justify-center py-20"
               >
-                <div className="w-12 h-12 border-4 border-black/10 border-t-black rounded-full animate-spin mb-4" />
-                <p className="font-bold uppercase tracking-widest text-[10px]">Recherche de vos pépites...</p>
+                <motion.div 
+                  className="mb-5 font-display text-4xl font-bold tracking-tighter"
+                  animate={{ opacity: [0.3, 1, 0.3], scale: [0.95, 1, 0.95] }}
+                  transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+                >
+                  <span className="text-foreground">Re</span><span className="text-secondary italic">Luxe</span>
+                </motion.div>
+                <p className="font-bold uppercase tracking-widest text-[10px] text-muted-foreground">{t('tracking.loading')}</p>
               </motion.div>
             ) : !searched ? null : userOrders.length === 0 ? (
               <motion.div 
@@ -158,12 +174,12 @@ const OrderTracking = () => {
                 <div className="w-24 h-24 bg-muted/50 rounded-full flex items-center justify-center mx-auto mb-6">
                   <Package className="h-10 w-10 text-muted-foreground opacity-50" />
                 </div>
-                <h3 className="font-display text-3xl font-black mb-4 tracking-tighter uppercase">Commande introuvable</h3>
+                <h3 className="font-display text-3xl font-black mb-4 tracking-tighter uppercase">{t('tracking.not_found.title')}</h3>
                 <p className="font-medium text-muted-foreground max-w-sm mx-auto mb-8">
-                  Nous n'avons trouvé aucune commande correspondant à ce numéro. Vérifiez votre numéro ou contactez-nous.
+                  {t('tracking.not_found.desc')}
                 </p>
                 <Button asChild variant="outline" className="h-12 px-8 rounded-full border-black/10 hover:bg-black/5 font-black uppercase tracking-widest text-[10px]">
-                  <Link to="/catalogue">Continuer le shopping</Link>
+                  <Link to="/catalogue">{t('tracking.not_found.btn')}</Link>
                 </Button>
               </motion.div>
             ) : (
@@ -174,9 +190,9 @@ const OrderTracking = () => {
                 className="space-y-8"
               >
                 <div className="flex items-center justify-between mb-8">
-                  <h2 className="font-display text-3xl font-black uppercase tracking-tighter">Votre Historique</h2>
+                  <h2 className="font-display text-3xl font-black uppercase tracking-tighter">{t('tracking.history_title')}</h2>
                   <span className="text-secondary font-black text-[11px] uppercase tracking-[0.2em] px-4 py-2 bg-secondary/10 rounded-full">
-                    {userOrders.length} commande{userOrders.length > 1 ? 's' : ''}
+                    {t('tracking.orders_count', { count: userOrders.length })}
                   </span>
                 </div>
 
@@ -199,16 +215,16 @@ const OrderTracking = () => {
                             <Icon size={24} />
                           </div>
                           <div>
-                            <p className="text-[10px] uppercase font-black tracking-widest text-foreground/50 mb-1">Statut Actuel</p>
+                            <p className="text-[10px] uppercase font-black tracking-widest text-foreground/50 mb-1">{t('tracking.order_item.current_status')}</p>
                             <h3 className={`font-display text-2xl font-black tracking-tighter ${display.color}`}>
                               {display.label}
                             </h3>
                           </div>
                         </div>
-                        <div className="text-left sm:text-right w-full sm:w-auto">
-                          <p className="text-[10px] uppercase font-black tracking-widest text-foreground/50 mb-1">Date</p>
+                        <div className="text-left sm:text-right w-full sm:w-auto rtl:text-right sm:rtl:text-left">
+                          <p className="text-[10px] uppercase font-black tracking-widest text-foreground/50 mb-1">{t('tracking.order_item.date')}</p>
                           <p className="font-bold text-foreground">
-                            {new Date(order.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
+                            {new Date(order.created_at).toLocaleDateString(i18n.language === 'ar' ? 'ar-MA' : (i18n.language === 'fr' ? 'fr-FR' : 'en-US'), { day: 'numeric', month: 'long', year: 'numeric' })}
                           </p>
                         </div>
                       </div>
@@ -227,10 +243,10 @@ const OrderTracking = () => {
                           />
                           
                           {[
-                            { id: 'pending', label: 'Attente', icon: Clock },
-                            { id: 'confirmed', label: 'Confirmée', icon: CheckCircle },
-                            { id: 'shipped', label: 'En cours', icon: Truck },
-                            { id: 'delivered', label: 'Livrée', icon: PackageCheck },
+                            { id: 'pending', label: t('tracking.stepper.pending'), icon: Clock },
+                            { id: 'confirmed', label: t('tracking.stepper.confirmed'), icon: CheckCircle },
+                            { id: 'shipped', label: t('tracking.stepper.shipped'), icon: Truck },
+                            { id: 'delivered', label: t('tracking.stepper.delivered'), icon: PackageCheck },
                           ].map((step, idx) => {
                             const stepProgress = (idx + 1) * 25;
                             const isCompleted = display.progress >= stepProgress;
@@ -264,7 +280,7 @@ const OrderTracking = () => {
                       <div className="p-6 sm:p-8 grid md:grid-cols-2 gap-8 md:gap-12">
                         {/* Items */}
                         <div>
-                          <p className="text-[10px] uppercase font-black tracking-widest text-muted-foreground mb-4">Articles</p>
+                          <p className="text-[10px] uppercase font-black tracking-widest text-muted-foreground mb-4">{t('tracking.order_item.articles')}</p>
                           <div className="space-y-4">
                             {order.items.map((item, idx) => (
                               <div key={idx} className="flex items-center gap-4">
@@ -276,9 +292,9 @@ const OrderTracking = () => {
                                   />
                                 )}
                                 <div>
-                                  <p className="font-body text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{item.product?.brand || 'Marque'}</p>
-                                  <p className="font-bold text-sm leading-tight mb-1">{item.product?.name || 'Article introuvable'}</p>
-                                  <p className="font-display font-black text-foreground">{item.price} DH</p>
+                                  <p className="font-body text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{item.product?.brand || t('tracking.order_item.brand_fallback')}</p>
+                                  <p className="font-bold text-sm leading-tight mb-1">{item.product?.name || t('tracking.order_item.item_fallback')}</p>
+                                  <p className="font-display font-black text-foreground">{item.price} {t('common.currency')}</p>
                                 </div>
                               </div>
                             ))}
@@ -288,7 +304,7 @@ const OrderTracking = () => {
                         {/* Summary & Shipping */}
                         <div className="flex flex-col justify-between">
                           <div className="mb-6">
-                            <p className="text-[10px] uppercase font-black tracking-widest text-muted-foreground mb-4">Adresse de livraison</p>
+                            <p className="text-[10px] uppercase font-black tracking-widest text-muted-foreground mb-4">{t('tracking.order_item.shipping_address')}</p>
                             <div className="bg-muted/50 p-4 rounded-2xl">
                               <p className="font-bold mb-1">{order.customer_name}</p>
                               <p className="text-sm text-foreground/80 mb-1">{order.customer_phone}</p>
@@ -299,14 +315,14 @@ const OrderTracking = () => {
                           
                           <div className="border-t border-black/5 pt-4">
                             <div className="flex justify-between items-center mb-2">
-                              <span className="text-xs uppercase font-bold tracking-widest text-muted-foreground">Livraison</span>
-                              <span className="font-bold">{order.delivery_fee} DH</span>
+                              <span className="text-xs uppercase font-bold tracking-widest text-muted-foreground">{t('tracking.order_item.delivery')}</span>
+                              <span className="font-bold">{order.delivery_fee} {t('common.currency')}</span>
                             </div>
                             <div className="flex justify-between items-end mt-2">
-                              <span className="text-xs uppercase font-black tracking-widest">Total</span>
-                              <span className="font-display text-4xl font-black">{order.total_amount} DH</span>
+                              <span className="text-xs uppercase font-black tracking-widest">{t('tracking.order_item.total')}</span>
+                              <span className="font-display text-4xl font-black">{order.total_amount} {t('common.currency')}</span>
                             </div>
-                            <p className="text-[10px] text-right font-bold text-secondary uppercase tracking-[0.2em] mt-2">Paiement à la réception</p>
+                            <p className="text-[10px] text-right font-bold text-secondary uppercase tracking-[0.2em] mt-2">{t('tracking.order_item.payment_method')}</p>
                           </div>
                         </div>
                       </div>

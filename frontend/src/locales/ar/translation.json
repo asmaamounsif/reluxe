@@ -1,0 +1,311 @@
+{
+  "common": {
+    "premium_vintage": "فينتاج فاخر ومستعمل",
+    "currency": "درهم",
+    "countdown": {
+      "next_drop": "الإصدار القادم",
+      "days": "أيام",
+      "hours": "ساعات",
+      "minutes": "دقائق",
+      "seconds": "ثواني"
+    }
+  },
+  "nav": {
+    "home": "الرئيسية",
+    "collections": "التشكيلات",
+    "men": "رجال",
+    "women": "نساء",
+    "kids": "أطفال",
+    "accessories": "إكسسوارات",
+    "tracking": "تتبع الطلب",
+    "marquee": {
+      "free_shipping": "شحن مجاني",
+      "unique_pieces": "قطع فريدة فقط",
+      "no_restock": "لا يوجد إعادة تزويد",
+      "cod": "الدفع عند الاستلام"
+    }
+  },
+  "footer": {
+    "desc": "وجهتك للقطع الفينتاج الفاخرة في المغرب. تراث الفخامة المختار بعناية.",
+    "nav_title": "التنقل",
+    "catalog": "الكتالوج",
+    "drops": "الإصدارات",
+    "orders": "طلباتي",
+    "follow": "تابعنا",
+    "delivery_info": "توصيل فاخر لأي مكان في المغرب 🇲🇦",
+    "location": "الدار البيضاء، المغرب 🇲🇦",
+    "copyright": "© 2026 ReLuxe. جميع الحقوق محفوظة."
+  },
+  "home": {
+    "hero": {
+      "location": "الدار البيضاء، المغرب",
+      "title_a": "حياة",
+      "title_b": "ثانية.",
+      "subtitle": "فينتاج فاخر ومستعمل",
+      "limited": "إصدارات محدودة جدًا.",
+      "btn_explore": "اكتشف تشكيلاتنا",
+      "btn_whatsapp": "تواصل معنا عبر واتساب",
+      "feature1_val": "100%",
+      "feature1_label": "قطع فريدة",
+      "feature1_desc": "مختارة بعناية فائقة",
+      "feature2_val": "24س",
+      "feature2_label": "تأكيد الطلب",
+      "feature2_desc": "خلال أقل من 24 ساعة",
+      "feature3_val": "كاش",
+      "feature3_label": "الدفع عند الاستلام",
+      "feature3_desc": "الدفع كاش عند التسليم"
+    },
+    "feature_grid": {
+      "title": "اختيار خالد للتميز.",
+      "men_desc": "سترات، قمصان وفينتاج العمل",
+      "women_desc": "فساتين، أطقم وفخامة مستعملة",
+      "acc_desc": "حقائب، قبعات وقطع نادرة",
+      "view_all": "الكتالوج الكامل"
+    },
+    "drops": {
+      "title_html": "وصلت في <span class=\"text-secondary\">إصدارات محدودة.</span>",
+      "p1": "كما هو الحال مع الأحذية الرياضية، تصل مجموعاتنا في <strong class=\"text-foreground\">إصدارات</strong> (drops). تاريخ واحد، تشكيلة واحدة، وقطع فريدة.",
+      "p2": "بمجرد إطلاق الإصدار، الأولوية لمن يصل أولاً. تابعونا لكي لا يفوتكم شيء."
+    },
+    "about": {
+      "subtitle": "قصتنا",
+      "title": "الفينتاج، <br /><span class=\"text-secondary italic\">أعيد ابتكاره.</span>",
+      "p1": "في <strong class=\"font-serif uppercase text-2xl tracking-wider\">ReLuxe</strong>، نحن لا نبيع ملابس بسيطة. نحن نقدم <span class=\"text-secondary font-black\">قطعًا من التاريخ</span> — عناصر فريدة من أكبر دور الأزياء والعلامات التجارية الفاخرة، في حالة استثنائية.",
+      "p2": "كل قطعة تجدها هنا هي <strong class=\"font-serif italic text-primary\">فريدة</strong>. لا يوجد مخزون مخفي، ولا يمكن إعادة التزويد. بمجرد أن تُباع، فإنها تذهب إلى الأبد. هذا هو جوهر الفينتاج الفاخر.",
+      "p3": "مفهومنا بسيط: نحن نرعى القطع النادرة عالميًا — من الأزياء الراقية (هوت كوتور) إلى أساسيات ملابس الشارع — لنقدم لك قمة الموضة الدائرية.",
+      "image_badge": "تراث مختار بعناية",
+      "image_title": "أصالة مضمونة"
+    },
+    "how_it_works": {
+      "title": "تجربة ReLuxe",
+      "subtitle": "من الاكتشاف إلى التوصيل، رحلتك الفاخرة.",
+      "step1_title": "الاختيار",
+      "step1_desc": "استكشف قطعنا الفريدة المختارة بعناية.",
+      "step2_title": "الإصدار (Drop)",
+      "step2_desc": "كن مستعداً للإطلاق الأسبوعي للقطع.",
+      "step3_title": "الطلب",
+      "step3_desc": "احجز قطعتك المفضلة في بضع نقرات.",
+      "step4_title": "التأكيد",
+      "step4_desc": "تأكيد سريع من قبل خبرائنا.",
+      "step5_title": "التوصيل",
+      "step5_desc": "الدفع عند الاستلام في جميع أنحاء المغرب."
+    },
+    "featured": {
+      "subtitle": "اختيار اللحظة",
+      "title": "قطع مميزة متاحة.",
+      "explore": "اكتشف الكتالوج الكامل",
+      "empty": "لا توجد قطع متاحة حاليًا"
+    },
+    "cta": {
+      "subtitle": "ReLuxe — فينتاج فاخر",
+      "title": "لا تفوت<br />الإصدار القادم.",
+      "desc": "أفضل القطع تُباع بسرعة. انضم إلى مجتمعنا لتكون أول من يعلم.",
+      "btn": "الانضمام إلى مجموعة أوتليت",
+      "catalog_btn": "تصفح الكتالوج",
+      "whatsapp": "تواصل عبر واتساب مباشر",
+      "badges": {
+        "authentic": "قطع أصلية",
+        "delivery": "توصيل في المغرب",
+        "cod": "الدفع عند الاستلام"
+      }
+    }
+  },
+  "wishlist": {
+    "title": "المفضلة",
+    "empty": "قائمتك فارغة",
+    "add_hint": "أضف عناصر لتجدها هنا لاحقًا.",
+    "remove": "إزالة",
+    "view_product": "عرض المنتج",
+    "toast": {
+      "error": "تعذّر تحديث المفضلة.",
+      "network_error": "خطأ في الشبكة عند تحديث المفضلة."
+    }
+  },
+  "product": {
+    "sold": "تم البيع",
+    "unique": "فريد",
+    "archived": "مؤرشف",
+    "add_to_cart": "أضف إلى السلة",
+    "add": "أضف",
+    "view": "عرض",
+    "see_product": "عرض {{name}}",
+    "fav_add": "أضف إلى المفضلة",
+    "fav_remove": "إزالة من المفضلة"
+  },
+  "product_detail": {
+    "not_found_title": "الكنز غير موجود",
+    "return_catalog": "العودة إلى الكتالوج",
+    "archived": "مؤرشف",
+    "unique_piece": "قطعة فريدة",
+    "selection": "اختيار",
+    "sold_out": "نفد",
+    "premium_collection": "مجموعة فاخرة",
+    "attributes": {
+      "size": "المقاس",
+      "condition": "الحالة",
+      "condition_value": "ممتاز - فينتاج معتمد",
+      "material": "المواد",
+      "material_value": "فاخر"
+    },
+    "curator_notes": "ملاحظات المنسق",
+    "actions": {
+      "already_adopted": "تم اقتناؤها",
+      "grab_piece": "اغتنم هذه القطعة الفريدة",
+      "order_whatsapp": "اطلب عبر واتساب",
+      "order_msg": "مرحبًا، أود طلب: {{name}} (المرجع: {{id}})"
+    },
+    "badges": {
+      "delivery_title": "توصيل خلال 48 ساعة",
+      "delivery_desc": "في كل مكان في المغرب بواسطة مندوب موثوق.",
+      "payment_title": "دفع مضمون",
+      "payment_desc": "ادفع نقدًا عند الاستلام بعد المعاينة."
+    },
+    "social_proof": "انضم إلى @sb_outlet_dv على إنستغرام"
+  },
+  "cart": {
+    "title": "سلة التسوق",
+    "empty": "سلتك فارغة",
+    "empty_desc": "ابحث عن القطعة الفريدة التي تنقص مجموعتك من أرشيفنا الفاخر.",
+    "browse": "عرض المجموعة",
+    "selection": "اختيار",
+    "items_selected": "تم اختيار {{count}} قطعة",
+    "remove": "إزالة",
+    "size": "المقاس:",
+    "badges": {
+      "fast_delivery": "توصيل سريع",
+      "authenticity": "مضمون الأصالة",
+      "secure": "إجراء طلب آمن 100%"
+    },
+    "summary": "الملخص",
+    "subtotal": "المجموع الفرعي",
+    "delivery_est": "تقدير التوصيل",
+    "free_delivery": "مجاني",
+    "total": "الإجمالي",
+    "tax_included": "الضرائب مشمولة",
+    "checkout_btn": "الدفع عند الاستلام",
+    "continue_shopping": "مواصلة التسوق",
+    "toast": {
+      "added": "تمت إضافة المنتج إلى السلة",
+      "removed": "تمت إزالة المنتج من السلة",
+      "unavailable": "هذا المنتج لم يعد متاحًا",
+      "already_in_cart": "هذا المنتج موجود بالفعل في سلتك"
+    }
+  },
+  "checkout": {
+    "title": "تفاصيل التوصيل",
+    "subtitle": "إتمام الطلب",
+    "form": {
+      "name_label": "الاسم الكامل",
+      "name_placeholder": "اسمك",
+      "name_error": "الاسم مطلوب",
+      "phone_label": "رقم الهاتف",
+      "phone_placeholder": "06XXXXXXXX",
+      "phone_error": "رقم مغربي غير صالح",
+      "city_label": "المدينة",
+      "city_placeholder": "المدينة",
+      "city_error": "المدينة مطلوبة",
+      "address_label": "عنوان التوصيل",
+      "address_placeholder": "رقم الدار، الشارع، الشقة...",
+      "address_error": "العنوان مطلوب"
+    },
+    "payment_confidential": "دفع سري\nعند الاستلام",
+    "processing": "جاري المعالجة...",
+    "confirm_btn": "تأكيد الطلب",
+    "success_msg": "تم إرسال طلبك بنجاح!",
+    "error_msg": "خطأ أثناء التحقق. يرجى المحاولة مرة أخرى.",
+    "summary": {
+      "title": "اختيارك",
+      "subtotal": "المجموع الفرعي",
+      "delivery_est": "تقدير التوصيل (المغرب)",
+      "free": "مجاني",
+      "total": "المجموع النهائي",
+      "payment_method": "الدفع عند الاستلام"
+    },
+    "badges": {
+      "premium_delivery": "توصيل فاخر",
+      "premium_delivery_desc": "تحقق من القطعة عند الوصول قبل الدفع لمندوب التوصيل."
+    },
+    "return_cart": "العودة إلى السلة"
+  },
+  "catalog": {
+    "title_default": "المجموعة",
+    "title_fallback": "الكتالوج",
+    "sort": {
+      "newest": "الأحدث",
+      "price_asc": "السعر: من الأقل للأعلى",
+      "price_desc": "السعر: من الأعلى للأقل"
+    },
+    "eyebrow": "أرشيف فاخر · ReLuxe",
+    "all": "الكل",
+    "items_count": "{{count}} قطعة",
+    "empty": {
+      "title": "قريباً",
+      "desc": "لا توجد قطع متاحة في هذا القسم حالياً.",
+      "btn": "عرض المجموعة كاملة"
+    }
+  },
+  "tracking": {
+    "subtitle": "تتبع فاخر",
+    "title_a": "طلباتي",
+    "title_b": "الخاصة.",
+    "desc": "أدخل رقم الهاتف المستخدم أثناء الطلب لتتبع حالة التوصيل في الوقت الفعلي.",
+    "input_placeholder": "مثال: 0612345678",
+    "btn_track": "تتبع",
+    "loading": "جاري البحث عن طلباتك...",
+    "not_found": {
+      "title": "الطلب غير موجود",
+      "desc": "لم نتمكن من العثور على أي طلبات مرتبطة بهذا الرقم. تأكد من الرقم أو تواصل معنا.",
+      "btn": "مواصلة التسوق"
+    },
+    "history_title": "سجل طلباتك",
+    "orders_count": "{{count}} طلب",
+    "order_item": {
+      "current_status": "الحالة الحالية",
+      "date": "التاريخ",
+      "articles": "القطع",
+      "shipping_address": "عنوان التوصيل",
+      "delivery": "التوصيل",
+      "total": "الإجمالي",
+      "payment_method": "الدفع عند الاستلام",
+      "brand_fallback": "العلامة التجارية",
+      "item_fallback": "القطعة غير موجودة"
+    },
+    "status": {
+      "pending": "في انتظار التأكيد",
+      "confirmed": "تم تأكيد الطلب",
+      "shipped": "جاري التوصيل",
+      "delivered": "تم التسليم",
+      "unknown": "غير معروف"
+    },
+    "stepper": {
+      "pending": "انتظار",
+      "confirmed": "تأكيد",
+      "shipped": "توصيل",
+      "delivered": "تسليم"
+    }
+  },
+  "drops": {
+    "eyebrow": "إصدارات",
+    "title": "الإصدارات",
+    "notify_title": "لا تفوتك أي إصدار",
+    "notify_desc": "سجّل لتلقي إشعاراء بمجرد إطلاق إصدار جديد.",
+    "notify_placeholder": "بريد إلكتروني أو هاتف",
+    "notify_btn": "أبلغني",
+    "notify_success": "سيتم إعلامك بالإصدار القادم!"
+  },
+  "admin": {
+    "toast": {
+      "product_added": "تمت إضافة المنتج بنجاح",
+      "product_add_error": "خطأ في إضافة المنتج",
+      "product_updated": "تم تحديث المنتج",
+      "product_update_error": "خطأ في تحديث المنتج",
+      "product_deleted": "تم حذف المنتج",
+      "product_delete_error": "خطأ في حذف المنتج",
+      "order_updated": "تم تحديث الحالة",
+      "order_update_error": "خطأ في تحديث الحالة",
+      "order_deleted": "تم حذف الطلب",
+      "order_delete_error": "خطأ في حذف الطلب",
+      "network_error": "خطأ في الشبكة"
+    }
+  }
+}

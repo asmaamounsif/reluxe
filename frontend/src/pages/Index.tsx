@@ -3,295 +3,500 @@ import DropCountdown from '@/components/common/DropCountdown';
 import { useProducts } from '@/contexts/ProductContext';
 import { mockDrop } from '@/data/mock';
 import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
-import { 
-  ArrowRight, 
-  Instagram, 
-  Sparkles, 
-  ShieldCheck, 
-  Truck, 
-  MessageCircle, 
-  ShoppingBag, 
-  Send, 
+import {
+  ArrowRight,
+  MessageCircle,
   Phone,
+  Truck,
+  ShieldCheck,
   Calendar,
   Rocket,
+  ShoppingBag,
   CheckCircle2,
-  Package
+  Instagram,
+  Clock,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
+
+const fadeUp: any = {
+  hidden: { opacity: 0, y: 20 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: [0.22, 1, 0.36, 1] as any,
+    },
+  },
+};
+
+const float: any = {
+  animate: (i: number) => ({
+    y: [0, -15, 0],
+    transition: {
+      duration: 4 + (i * 0.5),
+      repeat: Infinity,
+      ease: "easeInOut",
+      delay: i * 0.1
+    }
+  })
+};
 
 const Index = () => {
-  const { products, categories } = useProducts();
+  const { t } = useTranslation();
+  const { products } = useProducts();
   const featuredProducts = products.filter(p => p.status === 'available').slice(0, 8);
 
+  const steps = [
+    { num: '01', title: t('home.how_it_works.step1_title'), desc: t('home.how_it_works.step1_desc'), icon: Calendar },
+    { num: '02', title: t('home.how_it_works.step2_title'), desc: t('home.how_it_works.step2_desc'), icon: Rocket },
+    { num: '03', title: t('home.how_it_works.step3_title'), desc: t('home.how_it_works.step3_desc'), icon: ShoppingBag },
+    { num: '04', title: t('home.how_it_works.step4_title'), desc: t('home.how_it_works.step4_desc'), icon: CheckCircle2 },
+    { num: '05', title: t('home.how_it_works.step5_title'), desc: t('home.how_it_works.step5_desc'), icon: Truck },
+  ];
+
   return (
-    <div className="bg-background min-h-screen font-body">
-      {/* Hero Section - Pixel Perfect Match to Screenshot */}
-      <section className="relative h-[90vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 z-0 scale-105">
-          <img 
-            src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=1600&h=1000&fit=crop" 
-            alt="SB Outlet Vintage Premium" 
-            className="w-full h-full object-cover brightness-[0.35]"
+    <div className="bg-background min-h-screen page-enter">
+
+      {/* ─────────────────────────────── HERO ─────────────────────────────── */}
+      <section className="relative h-[80vh] min-h-[720px] lg:min-h-[750px] flex items-center">
+        {/* Background */}
+        <div className="absolute inset-0 z-0">
+          <img
+            src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1800&h=1100&fit=crop&q=80"
+            alt="ReLuxe Hero"
+            className="w-full h-full object-cover brightness-[0.25]"
           />
-          <div className="absolute inset-0 bg-black/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
         </div>
 
-        <div className="container relative z-10 text-center text-white px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="flex flex-col items-center max-w-5xl mx-auto"
-          >
-            <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-black/30 backdrop-blur-md border border-white/10 mb-10">
-              <div className="h-2 w-2 rounded-full bg-[#D76F30]" />
-              <span className="text-[11px] uppercase tracking-[0.3em] font-black text-white/90">Casablanca, Maroc</span>
-            </div>
+        {/* Content */}
+        <div className="container relative z-10 px-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             
-            <h1 className="text-6xl md:text-[140px] font-black mb-8 tracking-tighter leading-[0.85] uppercase">
-              Portez une <br />
-              <span className="text-secondary">Histoire.</span>
-            </h1>
-            
-            <p className="text-lg md:text-2xl font-bold text-white/90 mb-2 tracking-wide">
-              Pièces vintage uniques & marques premium.
-            </p>
-            <p className="text-lg md:text-2xl font-black text-[#FFD700] mb-12 italic">
-              Une fois partie, c'est pour toujours.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-5 w-full sm:w-auto">
-              <Button asChild className="h-16 px-12 rounded-full bg-white text-black hover:bg-white/90 font-black uppercase tracking-widest text-[11px] transition-transform hover:scale-105">
-                <Link to="/catalogue">Découvrir nos Collections</Link>
-              </Button>
-              <Button asChild className="h-16 px-12 rounded-full bg-[#25D366] text-white hover:bg-[#128C7E] font-black uppercase tracking-widest text-[11px] transition-transform hover:scale-105 gap-2">
-                <a href="https://wa.me/212661163771" target="_blank" rel="noreferrer">
-                  <MessageCircle size={18} fill="white" /> Contactez-nous sur WhatsApp
-                </a>
-              </Button>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Feature bar below Hero - Precise Styling */}
-        <div className="absolute bottom-0 w-full bg-black/60 backdrop-blur-lg py-10 border-t border-white/10 hidden md:block">
-          <div className="container flex items-center justify-center text-center">
-            <div className="px-12 border-r border-white/20">
-              <p className="text-2xl font-black text-white uppercase tracking-tighter">100%</p>
-              <p className="text-[10px] uppercase font-bold tracking-[0.3em] text-white/50 bg-clip-text">Pièces Uniques</p>
-            </div>
-            <div className="px-12 border-r border-white/20">
-              <p className="text-2xl font-black text-white uppercase tracking-tighter">PAL</p>
-              <p className="text-[10px] uppercase font-bold tracking-[0.3em] text-white/50">Paiement à la livraison</p>
-            </div>
-            <div className="px-12">
-              <p className="text-2xl font-black text-white uppercase tracking-tighter">24h</p>
-              <p className="text-[10px] uppercase font-bold tracking-[0.3em] text-white/50">Confirmation Rapide</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Drops Countdown Section - Center Branded */}
-      <section className="py-24 bg-background">
-        <div className="container px-4 flex justify-center">
-          <DropCountdown drop={mockDrop} />
-        </div>
-      </section>
-
-      {/* About Section - Matching the Box Layout on the Right */}
-      <section className="py-24 bg-background">
-        <div className="container px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center max-w-6xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="text-5xl md:text-7xl font-black text-foreground leading-[0.9] mb-10 uppercase tracking-tighter">
-                Le Vintage, <br />
-                <span className="text-secondary italic">Réinventé.</span>
-              </h2>
-              <div className="space-y-8 text-xl text-foreground font-medium leading-relaxed">
-                <p>
-                  Chez <strong className="font-black uppercase tracking-tighter">SB Outlet</strong>, on ne vend pas des vêtements. On offre des <span className="text-secondary font-black">pièces d'histoire</span> — des articles uniques, de grandes marques, dans un état impeccable.
-                </p>
-                <p>
-                  Chaque pièce que vous voyez ici est <strong className="font-black underline decoration-secondary decoration-4 underline-offset-4">unique</strong>. Pas de stock caché, pas de restock possible. Quand c'est parti, c'est parti pour toujours. C'est ça, l'essence du vintage.
-                </p>
-                <p className="text-muted-foreground">
-                  Notre concept est simple : nous sélectionnons avec soin des vêtements et accessoires de marques reconnues — Carhartt, Ralph Lauren, Nike, et bien d'autres — pour vous proposer le meilleur du dépôt-vente premium.
-                </p>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              className="p-16 rounded-[48px] bg-white shadow-[0_10px_80px_-15px_rgba(0,0,0,0.08)] border border-black/5 flex flex-col items-start gap-8"
-            >
-              <div className="text-5xl">🔥</div>
-              <div>
-                <h3 className="text-3xl font-black mb-6 tracking-tighter">
-                  Le Système des Drops
-                </h3>
-                <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-                  Comme pour les sneakers, nos collections arrivent par <strong className="text-foreground">drops</strong>. Une date, une sélection limitée, des pièces uniques. Suivez-nous sur Instagram pour ne rien manquer.
-                </p>
-                <a href="https://instagram.com/sb_outlet_dv" target="_blank" rel="noreferrer" className="text-secondary font-black text-lg flex items-center gap-2 hover:underline underline-offset-8">
-                  @sb_outlet_dv <ArrowRight size={20} />
-                </a>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* How it Works - Matching the Vertical Iconic Path */}
-      <section className="py-32 bg-[#F8F6F0]/30 border-y border-black/5">
-        <div className="container max-w-4xl mx-auto px-4">
-          <div className="text-center mb-24">
-            <h2 className="text-5xl md:text-7xl font-black mb-6 tracking-tighter uppercase">Comment ça marche ?</h2>
-            <p className="text-muted-foreground font-bold uppercase tracking-[0.3em] text-xs">De la découverte à la livraison, voici votre parcours avec SB Outlet.</p>
-          </div>
-
-          <div className="relative space-y-24">
-            {/* Background Line */}
-            <div className="absolute left-[39px] top-10 bottom-10 w-1 bg-secondary/10 hidden md:block md:left-1/2 md:-ml-[2px]" />
-
-            {[
-              { num: '01', title: 'Restez Prêts', desc: 'Suivez-nous sur Instagram et consultez le site. On annonce la date du prochain drop.', icon: Calendar },
-              { num: '02', title: 'Lancement du Drop', desc: 'Le jour J, toutes les pièces sont mises en ligne simultanément. Premier arrivé, premier servi.', icon: Rocket },
-              { num: '03', title: 'Explorez & Choisissez', desc: 'Parcourez les collections Homme, Femme, Enfant et Accessoires. Chaque pièce est unique.', icon: ShoppingBag },
-              { num: '04', title: 'Commandez', desc: 'Ajoutez au panier, remplissez vos informations. Pas de paiement en ligne — vous payez à la livraison.', icon: CheckCircle2 },
-              { num: '05', title: 'Livraison', desc: 'On vous appelle pour confirmer, puis on livre partout au Maroc. Payez à la réception.', icon: Truck },
-            ].map((step, i) => (
-              <motion.div 
-                key={step.num}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className={`flex flex-col md:flex-row items-center gap-12 ${i % 2 !== 0 ? 'md:flex-row-reverse' : ''}`}
+            {/* 📝 Text Side (Hierarchy & Typography) */}
+            <div className="max-w-2xl">
+              {/* Block 1: Location Tag */}
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.8 }}
+                className="mb-10"
               >
-                {/* Icon Box */}
-                <div className="relative z-10 w-20 h-20 rounded-[28px] bg-white border-2 border-secondary/10 shadow-xl flex items-center justify-center group hover:border-secondary transition-colors duration-500">
-                  <step.icon size={32} className="text-secondary group-hover:scale-110 transition-transform" />
-                  <div className="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-secondary text-white text-[10px] font-black flex items-center justify-center shadow-lg border-2 border-white">
-                    {step.num}
-                  </div>
+                <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm">
+                  <span className="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse" />
+                  <span className="font-body text-[9px] font-bold uppercase tracking-[0.4em] text-white/50">{t('home.hero.location')}</span>
                 </div>
+              </motion.div>
+
+              {/* Block 2: Main Headline */}
+              <div className="mb-12 overflow-hidden">
+                <motion.h1
+                  initial={{ opacity: 0, y: 40 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                  className="font-serif font-light text-white leading-[0.9] text-[clamp(4rem,10vw,8rem)]"
+                >
+                  {t('home.hero.title_a')}<br />
+                  <span className="italic text-secondary">{t('home.hero.title_b')}</span>
+                </motion.h1>
+              </div>
+
+              {/* Block 3: Secondary Subtext with Divider */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.5 }}
+                className="flex flex-col gap-8"
+              >
+                <div className="space-y-5 max-w-md">
+                  <p className="font-body text-sm md:text-base font-bold uppercase tracking-[0.35em] text-white/80 leading-relaxed">
+                    {t('home.hero.subtitle')}
+                  </p>
+                  
+                  <p className="font-body text-[11px] md:text-sm font-semibold uppercase tracking-[0.3em] text-secondary text-center">
+                    {t('home.hero.limited')}
+                  </p>
+                </div>
+
+                {/* CTA Buttons Row */}
+                <div className="flex flex-col sm:flex-row gap-5 pt-6">
+                  <Link 
+                    to="/catalogue" 
+                    className="group h-[64px] px-10 rounded-full bg-secondary text-white font-body text-[11px] font-black uppercase tracking-widest flex items-center justify-center gap-3 hover:translate-y-[-2px] transition-all shadow-luxury min-w-[220px]"
+                  >
+                     {t('home.hero.btn_explore')}
+                     <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+                  </Link>
+                  <a 
+                    href="https://wa.me/212661163771" 
+                    target="_blank" 
+                    rel="noreferrer" 
+                    className="h-[64px] px-10 rounded-full bg-white/5 border border-white/10 text-white font-body text-[11px] font-black uppercase tracking-widest flex items-center justify-center gap-3 hover:bg-white/10 transition-all min-w-[220px]"
+                  >
+                     <MessageCircle size={16} />
+                     {t('home.hero.btn_whatsapp')}
+                  </a>
+                </div>
+              </motion.div>
+            </div>
+
+            {/* 🎯 Feature Cards Section (Improved Triangle Layout) */}
+            <div className="hidden lg:flex items-center justify-center min-h-[500px]">
+              <div className="flex items-center gap-12 lg:gap-16 ltr:flex-row rtl:flex-row-reverse">
                 
-                <div className={`flex-1 flex flex-col ${i % 2 !== 0 ? 'md:items-start text-left' : 'md:items-end md:text-right'}`}>
-                  <p className="text-secondary font-black text-[10px] uppercase tracking-[0.4em] mb-2">{step.num}</p>
-                  <h3 className="text-3xl font-black mb-4 tracking-tighter uppercase">{step.title}</h3>
-                  <p className="text-muted-foreground text-lg leading-relaxed md:max-w-xs">{step.desc}</p>
+                {/* TIP Column: Card A (100% Unique Pieces) */}
+                <div className="flex flex-col justify-center">
+                    <motion.div
+                    variants={float}
+                    animate="animate"
+                    custom={0}
+                    whileHover={{ scale: 1.05, y: -4, transition: { duration: 0.2 } }}
+                    className="w-[240px] bg-primary rounded-[32px] p-9 shadow-luxury border border-white/10 z-[3]"
+                  >
+                    <div className="w-12 h-12 rounded-2xl bg-secondary flex items-center justify-center text-white mb-5">
+                      <ShieldCheck size={22} />
+                    </div>
+                    <h3 className="font-serif text-3xl font-semibold text-white leading-none mb-2">{t('home.hero.feature1_val')}</h3>
+                    <p className="font-body text-[10px] font-bold uppercase tracking-[0.2em] text-white/70">{t('home.hero.feature1_label')}</p>
+                    <p className="font-body text-[10px] text-white/40 mt-4 italic text-start leading-tight">{t('home.hero.feature1_desc')}</p>
+                  </motion.div>
                 </div>
-                <div className="flex-1 hidden md:block" />
+
+                {/* STACK Column: Card B & Card C */}
+                <div className="flex flex-col gap-12 lg:gap-16">
+                  {/* Card B: 24h Confirmation (Top) */}
+                  <motion.div
+                    variants={float}
+                    animate="animate"
+                    custom={1.5}
+                    whileHover={{ scale: 1.05, y: -4, transition: { duration: 0.2 } }}
+                    className="w-[240px] bg-white/95 backdrop-blur-md rounded-[32px] p-9 shadow-luxury border border-secondary/15 z-[2]"
+                  >
+                    <div className="w-12 h-12 rounded-2xl bg-secondary/10 flex items-center justify-center text-secondary mb-5">
+                      <Clock size={22} />
+                    </div>
+                    <h3 className="font-serif text-3xl font-semibold text-primary leading-none mb-2">{t('home.hero.feature2_val')}</h3>
+                    <p className="font-body text-[10px] font-bold uppercase tracking-[0.2em] text-primary/60">{t('home.hero.feature2_label')}</p>
+                    <p className="font-body text-[10px] text-primary/40 mt-4 italic text-start leading-tight">{t('home.hero.feature2_desc')}</p>
+                  </motion.div>
+
+                  {/* Card C: Cash on Delivery (Bottom) */}
+                  <motion.div
+                    variants={float}
+                    animate="animate"
+                    custom={3}
+                    whileHover={{ scale: 1.05, y: -4, transition: { duration: 0.2 } }}
+                    className="w-[240px] bg-white/95 backdrop-blur-md rounded-[32px] p-9 shadow-luxury border border-secondary/15 z-[1]"
+                  >
+                    <div className="w-12 h-12 rounded-2xl bg-secondary/10 flex items-center justify-center text-secondary mb-5">
+                      <Truck size={22} />
+                    </div>
+                    <h3 className="font-serif text-3xl font-semibold text-primary leading-none mb-2">{t('home.hero.feature3_val')}</h3>
+                    <p className="font-body text-[10px] font-bold uppercase tracking-[0.2em] text-primary/60">{t('home.hero.feature3_label')}</p>
+                    <p className="font-body text-[10px] text-primary/40 mt-4 italic text-start leading-tight">{t('home.hero.feature3_desc')}</p>
+                  </motion.div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* ─────────────────────────────── DROPS SECTION ─────────────────────────────── */}
+      <section className="py-24 md:py-32 bg-background border-b border-secondary/10 overflow-hidden">
+        <div className="container px-4">
+          <div className="flex flex-col lg:flex-row items-stretch justify-center gap-6 lg:gap-10 max-w-7xl mx-auto">
+            
+            {/* Left: Info Card (The "White" One) */}
+            <div className="flex-1 lg:flex-[1.2] flex flex-col items-stretch">
+              <motion.div
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                className="w-full h-full p-8 md:p-12 rounded-[48px] bg-card border border-secondary/15 shadow-luxury relative overflow-hidden group flex flex-col justify-center"
+              >
+                {/* Decorative accent */}
+                <div className="absolute -top-10 -left-10 w-40 h-40 bg-secondary/5 rounded-full blur-3xl group-hover:bg-secondary/10 transition-colors duration-700" />
+                
+                <div className="relative z-10">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/10 border border-secondary/20 mb-3">
+                    <div className="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse" />
+                    <p className="font-body text-[10px] uppercase tracking-[0.3em] text-secondary font-bold">{t('home.hero.limited')}</p>
+                  </div>
+                  
+                  <h2 
+                    className="font-serif text-3xl md:text-4xl font-light italic mb-4 leading-tight text-foreground"
+                    dangerouslySetInnerHTML={{ __html: t('home.drops.title_html') }}
+                  />
+                  
+                  <div className="space-y-3 text-sm md:text-base font-body text-muted-foreground leading-relaxed max-w-lg mb-6">
+                    <p dangerouslySetInnerHTML={{ __html: t('home.drops.p1') }} />
+                    <p dangerouslySetInnerHTML={{ __html: t('home.drops.p2') }} />
+                  </div>
+
+                  <a
+                    href="https://www.instagram.com/sb_outlet_dv/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group inline-flex items-center gap-3 h-12 px-6 rounded-full border border-secondary/20 text-secondary font-body text-[10px] font-bold uppercase tracking-widest hover:bg-secondary hover:text-white transition-all duration-300 w-fit"
+                  >
+                    <Instagram size={14} />
+                    @sb_outlet_dv
+                    <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" />
+                  </a>
+                </div>
+              </motion.div>
+            </div>
+
+            {/* Right: Countdown Card (The "Dark" One) */}
+            <div className="flex-1 lg:flex-[1.2]">
+              <DropCountdown drop={mockDrop} />
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* ─────────────────────────────── ABOUT / BRAND ─────────────────────────────── */}
+      <section className="py-24 md:py-32 bg-background overflow-hidden">
+        <div className="container px-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center max-w-6xl mx-auto">
+
+            {/* Left: Text */}
+            <motion.div
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, margin: '-60px' }}
+            >
+              <p className="font-body text-[10px] font-bold uppercase tracking-[0.4em] text-secondary mb-6">
+                {t('home.about.subtitle')}
+              </p>
+              <h2
+                className="font-serif text-5xl md:text-6xl font-light mb-8 leading-[1.05] text-foreground"
+                dangerouslySetInnerHTML={{ __html: t('home.about.title') }}
+              />
+              <div className="gold-line w-16 mb-8 opacity-70" />
+              <div className="space-y-6 text-base font-body text-muted-foreground leading-relaxed">
+                <p dangerouslySetInnerHTML={{ __html: t('home.about.p1') }} />
+                <p dangerouslySetInnerHTML={{ __html: t('home.about.p2') }} />
+                <p dangerouslySetInnerHTML={{ __html: t('home.about.p3') }} />
+              </div>
+            </motion.div>
+
+            {/* Right: Cinematic Image Column */}
+            <motion.div
+              variants={fadeUp}
+              custom={1}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, margin: '-60px' }}
+              className="relative"
+            >
+              {/* Icon fallback or cinematic image */}
+              <div className="aspect-[4/5] md:aspect-square rounded-[40px] overflow-hidden bg-muted relative shadow-luxury">
+                <img
+                  src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=1000&h=1000&fit=crop&q=90"
+                  alt="ReLuxe Vintage Selection"
+                  className="w-full h-full object-cover grayscale-[20%] hover:scale-105 transition-transform duration-1000"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                
+                {/* Visual accent at bottom */}
+                <div className="absolute bottom-10 left-10 right-10 flex flex-col gap-2">
+                  <div className="flex items-center gap-3">
+                    <div className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
+                    <span className="font-body text-[10px] font-bold tracking-[0.4em] text-white/70 uppercase">{t('home.about.image_badge')}</span>
+                  </div>
+                  <h3 className="font-serif text-3xl font-light italic text-white leading-tight">{t('home.about.image_title')}</h3>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─────────────────────────────── HOW IT WORKS ─────────────────────────────── */}
+      <section className="py-24 md:py-32 bg-muted/30 border-y border-secondary/10 overflow-hidden">
+        <div className="container px-4 max-w-5xl mx-auto">
+          {/* Heading */}
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            className="text-center mb-20"
+          >
+            <p className="font-body text-[10px] font-bold uppercase tracking-[0.45em] text-secondary mb-5">
+              {t('home.how_it_works.subtitle')}
+            </p>
+            <h2 className="font-serif text-4xl md:text-6xl font-light italic mb-4 text-foreground">
+              {t('home.how_it_works.title')}
+            </h2>
+            <div className="gold-line max-w-[80px] mx-auto mt-4 opacity-50" />
+          </motion.div>
+
+          {/* Steps Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {/* Big steps */}
+            {steps.slice(0, 3).map((step, i) => (
+              <motion.div
+                key={step.num}
+                variants={fadeUp}
+                custom={i}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, margin: '-40px' }}
+                className="group relative bg-background rounded-2xl p-8 border border-secondary/10 hover:border-secondary/30 card-hover shadow-luxury"
+              >
+                <div className="flex items-start justify-between mb-6">
+                  <div className="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center group-hover:bg-secondary/20 transition-colors">
+                    <step.icon size={22} className="text-secondary" />
+                  </div>
+                  <span className="font-serif text-5xl font-light text-secondary/15 leading-none">{step.num}</span>
+                </div>
+                <h3 className="font-serif text-xl font-semibold mb-3 text-foreground">{step.title}</h3>
+                <p className="font-body text-sm text-muted-foreground leading-relaxed">{step.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Bottom 2 steps centered */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8 max-w-2xl mx-auto">
+            {steps.slice(3).map((step, i) => (
+              <motion.div
+                key={step.num}
+                variants={fadeUp}
+                custom={i + 3}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, margin: '-40px' }}
+                className="group relative bg-background rounded-2xl p-8 border border-secondary/10 hover:border-secondary/30 card-hover shadow-luxury"
+              >
+                <div className="flex items-start justify-between mb-6">
+                  <div className="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center group-hover:bg-secondary/20 transition-colors">
+                    <step.icon size={22} className="text-secondary" />
+                  </div>
+                  <span className="font-serif text-5xl font-light text-secondary/15 leading-none">{step.num}</span>
+                </div>
+                <h3 className="font-serif text-xl font-semibold mb-3 text-foreground">{step.title}</h3>
+                <p className="font-body text-sm text-muted-foreground leading-relaxed">{step.desc}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Featured Grid Section */}
-      <section className="py-32">
-        <div className="container">
-          <div className="flex flex-col md:flex-row items-end justify-between mb-20 px-4 gap-8">
-            <div className="max-w-2xl">
-              <p className="text-secondary font-black text-[11px] uppercase tracking-[0.5em] mb-4">La Sélection du Moment</p>
-              <h2 className="text-5xl md:text-8xl font-black italic tracking-tighter leading-[0.85] mb-6 uppercase">Pièces à Saisir.</h2>
-              <div className="h-2 w-32 bg-secondary rounded-full" />
+      {/* ─────────────────────────────── FEATURED PRODUCTS ─────────────────────────────── */}
+      <section className="py-24 md:py-32 bg-background">
+        <div className="container px-4">
+          {/* Header */}
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6"
+          >
+            <div>
+              <p className="font-body text-[10px] font-bold uppercase tracking-[0.45em] text-secondary mb-4">
+                {t('home.featured.subtitle')}
+              </p>
+              <h2 className="font-serif text-4xl md:text-6xl font-light italic text-foreground leading-tight">
+                {t('home.featured.title')}
+              </h2>
             </div>
-            <Button asChild variant="ghost" className="group text-secondary hover:text-secondary h-auto p-0 font-black tracking-widest text-[11px] uppercase border-b-2 border-secondary/20 hover:border-secondary transition-all">
-              <Link to="/catalogue" className="flex items-center">Explorer le shop complet <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-3" /></Link>
-            </Button>
-          </div>
-          
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 px-4">
-            {featuredProducts.map((product, i) => (
-              <ProductCard key={product.id} product={product} index={i} />
-            ))}
-          </div>
+            <Link
+              to="/catalogue"
+              className="group inline-flex items-center gap-2 font-body text-[11px] font-bold uppercase tracking-widest text-secondary hover:gap-3 transition-all"
+            >
+              {t('home.featured.explore')}
+              <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+            </Link>
+          </motion.div>
+
+          {/* Grid */}
+          {featuredProducts.length > 0 ? (
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 md:gap-8">
+              {featuredProducts.map((product, i) => (
+                <ProductCard key={product.id} product={product} index={i} />
+              ))}
+            </div>
+          ) : (
+            <div className="py-24 text-center">
+              <p className="font-serif text-3xl font-light italic text-foreground/25">{t('home.featured.empty')}</p>
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Final CTA - Matching the Big Bottom Pitch */}
-      <section className="py-40 bg-[#12241F] text-white text-center relative overflow-hidden">
-        {/* Background decorative elements matching the dark footer style */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/50 to-transparent opacity-40" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-secondary/5 blur-[150px] rounded-full" />
-        
+      {/* ─────────────────────────────── CTA SECTION ─────────────────────────────── */}
+      <section className="relative py-32 md:py-40 overflow-hidden bg-primary">
+        {/* Glow */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] rounded-full bg-secondary/10 blur-[120px] pointer-events-none" />
+
+        <div className="absolute top-0 w-full h-px bg-gradient-to-r from-transparent via-secondary/50 to-transparent" />
+
         <div className="container relative z-10 px-4">
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="flex flex-col items-center max-w-4xl mx-auto"
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            className="text-center max-w-4xl mx-auto"
           >
-            <h2 className="text-5xl md:text-8xl font-black mb-10 leading-[0.9] italic tracking-tighter uppercase">Prêt à trouver votre pièce unique ?</h2>
-            <p className="text-white/60 text-xl md:text-2xl mb-16 font-medium max-w-2xl">Les meilleures pièces partent en quelques minutes. Ne laissez pas passer votre chance.</p>
-            
-            <div className="flex flex-col sm:flex-row gap-6 w-full sm:w-auto">
-              <Button asChild className="h-20 px-16 rounded-full bg-white text-black hover:bg-white/90 font-black uppercase tracking-widest text-xs transition-transform hover:scale-105 shadow-2xl">
-                <Link to="/catalogue">Découvrir nos Collections</Link>
-              </Button>
-              <Button asChild className="h-20 px-16 rounded-full bg-[#25D366] text-white hover:bg-[#128C7E] font-black uppercase tracking-widest text-xs transition-transform hover:scale-105 gap-3 shadow-2xl">
-                <a href="https://wa.me/212661163771" target="_blank" rel="noreferrer">
-                  <Phone size={24} fill="white" /> WhatsApp Direct
-                </a>
-              </Button>
+            <p className="font-body text-[10px] font-bold uppercase tracking-[0.45em] text-secondary mb-8">
+              {t('home.cta.subtitle')}
+            </p>
+            <h2
+              className="font-serif font-light text-primary-foreground leading-[0.95] mb-8 text-[clamp(2.8rem,7vw,6rem)]"
+              dangerouslySetInnerHTML={{ __html: t('home.cta.title') }}
+            />
+            <p className="font-body text-base md:text-lg text-primary-foreground/50 mb-12 max-w-xl mx-auto leading-relaxed">
+              {t('home.cta.desc')}
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link
+                to="/catalogue"
+                className="group inline-flex items-center justify-center gap-3 h-14 px-10 rounded-full bg-secondary text-white font-body text-[11px] font-bold uppercase tracking-widest hover:bg-secondary/85 transition-all duration-300 shadow-luxury"
+              >
+                {t('home.cta.catalog_btn')}
+                <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+              </Link>
+              <a
+                href="https://wa.me/212661163771"
+                target="_blank"
+                rel="noreferrer"
+                dir="ltr"
+                className="group inline-flex items-center justify-center gap-3 h-14 px-10 rounded-full border border-primary-foreground/20 text-primary-foreground font-body text-[11px] font-bold uppercase tracking-widest hover:bg-[#25D366] hover:border-[#25D366] hover:text-white transition-all duration-300"
+              >
+                <Phone size={15} />
+                {t('home.cta.whatsapp')}
+              </a>
+            </div>
+
+            {/* Trust badges */}
+            <div className="flex items-center justify-center gap-8 mt-16 flex-wrap">
+              {[
+                { icon: ShieldCheck, label: t('home.cta.badges.authentic') },
+                { icon: Truck, label: t('home.cta.badges.delivery') },
+                { icon: CheckCircle2, label: t('home.cta.badges.cod') },
+              ].map(({ icon: Icon, label }) => (
+                <div key={label} className="flex items-center gap-2 text-primary-foreground/30">
+                  <Icon size={14} />
+                  <span className="font-body text-[10px] uppercase tracking-widest">{label}</span>
+                </div>
+              ))}
             </div>
           </motion.div>
         </div>
       </section>
-
-      {/* Modern High-End Footer */}
-      <footer className="py-24 bg-[#FFFDF7]">
-        <div className="container px-4">
-          <div className="flex flex-col items-center text-center">
-            <Link to="/" className="text-5xl font-black mb-10 tracking-tighter uppercase flex flex-col items-center">
-              SB <span className="text-secondary italic text-lg tracking-[0.5em] -mt-2">OUTLET</span>
-            </Link>
-            <p className="text-muted-foreground text-lg max-w-xl mb-16 leading-relaxed font-medium capitalize">
-              Vêtements vintage triés sur le volet et accessoires de créateurs. Une seconde vie pour du premium intemporel à Casablanca.
-            </p>
-            
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-12 w-full max-w-4xl pt-16 border-t border-black/5">
-              <div className="flex flex-col items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-secondary/5 flex items-center justify-center text-secondary">
-                  <Phone size={24} />
-                </div>
-                <p className="text-xs font-black uppercase tracking-[0.3em]">+212 661-163771</p>
-              </div>
-              <div className="flex flex-col items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-secondary/5 flex items-center justify-center text-secondary">
-                  <Instagram size={24} />
-                </div>
-                <p className="text-xs font-black uppercase tracking-[0.3em]">@sb_outlet_dv</p>
-              </div>
-              <div className="flex flex-col items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-secondary/5 flex items-center justify-center text-secondary">
-                  <ShieldCheck size={24} />
-                </div>
-                <p className="text-xs font-black uppercase tracking-[0.3em]">Casablanca, Maroc</p>
-              </div>
-            </div>
-            
-            <div className="mt-24 pt-10 border-t border-black/5 w-full flex flex-col md:flex-row items-center justify-between text-[11px] text-muted-foreground font-bold uppercase tracking-[0.3em] gap-6">
-              <p>© 2026 SB Outlet Luxury. Fait avec passion.</p>
-              <div className="flex items-center gap-10">
-                <Link to="/" className="hover:text-secondary transition-colors">Politique de retour</Link>
-                <Link to="/" className="hover:text-secondary transition-colors">Livraison MA</Link>
-                <Link to="/login" className="hover:text-secondary transition-colors ml-4 text-black/20 hover:text-secondary">Admin</Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 };

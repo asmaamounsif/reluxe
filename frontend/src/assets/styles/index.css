@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600;1,700&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,22 +6,22 @@
 
 @layer base {
   :root {
-    --background: 40 33% 98%; /* #FFFDF7 */
-    --foreground: 0 0% 10%; /* #1A1A1A */
+    --background: 40 33% 96%; /* Cream */
+    --foreground: 0 0% 16%; /* Charcoal Grey */
 
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 10%;
+    --card-foreground: 0 0% 16%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 10%;
+    --popover-foreground: 0 0% 16%;
 
-    --primary: 0 0% 10%;
-    --primary-foreground: 40 33% 98%;
+    --primary: 0 0% 16%; /* Charcoal Grey */
+    --primary-foreground: 40 33% 96%; /* Cream */
 
-    --secondary: 22 66% 52%; /* #D76F30 Rust/Orange */
+    --secondary: 35 36% 64%; /* Champagne Gold */
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 40 20% 95%;
+    --muted: 40 20% 90%;
     --muted-foreground: 0 0% 40%;
 
     --accent: 142 70% 45%; /* WhatsApp Green */
@@ -30,106 +30,156 @@
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
-    --ring: 22 66% 52%;
+    --border: 0 0% 88%;
+    --input: 0 0% 88%;
+    --ring: 35 36% 64%;
 
     --radius: 1rem;
   }
 
   .dark {
-    --background: 0 0% 7%;
-    --foreground: 40 33% 98%;
+    --background: 0 0% 12%; /* Dark Charcoal */
+    --foreground: 40 33% 96%; /* Cream */
 
-    --card: 0 0% 10%;
-    --card-foreground: 40 33% 98%;
+    --card: 0 0% 15%;
+    --card-foreground: 40 33% 96%;
 
-    --popover: 0 0% 10%;
-    --popover-foreground: 40 33% 98%;
+    --popover: 0 0% 15%;
+    --popover-foreground: 40 33% 96%;
 
-    --primary: 40 33% 98%;
-    --primary-foreground: 0 0% 7%;
+    --primary: 40 33% 96%; /* Cream */
+    --primary-foreground: 0 0% 12%; /* Dark Charcoal */
 
-    --secondary: 22 66% 52%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 35 36% 64%; /* Champagne Gold */
+    --secondary-foreground: 0 0% 10%;
 
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 60%;
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 65%;
 
-    --accent: 142 70% 45%;
+    --accent: 142 70% 45%; /* WhatsApp Green */
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 0 0% 18%;
-    --input: 0 0% 18%;
-    --ring: 22 66% 52%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 35 36% 64%;
   }
-}
 
-@layer base {
   * {
     @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 
   body {
     @apply bg-background text-foreground selection:bg-secondary/30 selection:text-secondary-foreground font-sans;
     font-family: 'Outfit', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display tracking-tight font-bold;
+    font-family: 'Outfit', sans-serif; /* Default, will be overridden by utilities */
+    @apply font-bold tracking-tight;
   }
 }
 
 @layer utilities {
-  .font-display {
-    font-family: 'Outfit', sans-serif;
-  }
-  .font-body {
-    font-family: 'Outfit', sans-serif;
-  }
-  .font-serif {
-    font-family: 'Playfair Display', serif;
-  }
-  
-  .glass {
-    @apply bg-background/60 backdrop-blur-xl border border-white/10;
-  }
-  
-  .glass-dark {
-    @apply bg-black/40 backdrop-blur-2xl border border-white/5;
-  }
-  
-  .marquee {
-    display: flex;
-    overflow: hidden;
-    user-select: none;
-    gap: 2rem;
-  }
+  .font-display { font-family: 'Outfit', sans-serif; }
+  .font-body { font-family: 'Outfit', sans-serif; }
+  .font-serif { font-family: 'Playfair Display', serif; }
+  .font-sans-alt { font-family: 'Outfit', sans-serif; }
 
+  /* Glass morphism */
+  .glass { @apply bg-background/60 backdrop-blur-xl border border-white/10; }
+  .glass-dark { @apply bg-black/40 backdrop-blur-2xl border border-white/5; }
+
+  /* Marquee */
+  .marquee { display: flex; overflow: hidden; user-select: none; gap: 2rem; }
   .marquee-content {
-    flex-shrink: 0;
-    display: flex;
-    justify-content: space-around;
-    min-width: 100%;
-    gap: 2rem;
+    flex-shrink: 0; display: flex; justify-content: space-around; min-width: 100%; gap: 2rem;
     animation: scroll 20s linear infinite;
   }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 
-  @keyframes scroll {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-100%);
-    }
+  /* RTL marquee */
+  [dir="rtl"] .marquee-content { animation: scroll-rtl 20s linear infinite; }
+  @keyframes scroll-rtl { from { transform: translateX(0); } to { transform: translateX(100%); } }
+
+  .premium-shadow { box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.1); }
+  .shadow-luxury { box-shadow: 0 24px 60px -12px rgba(0,0,0,0.12), 0 4px 16px -4px rgba(195,167,127,0.08); }
+
+  /* Gold Gradient Text */
+  .text-gold-gradient {
+    background: linear-gradient(135deg, #C3A77F 0%, #e8d5b0 40%, #A8854A 70%, #C3A77F 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
   }
 
-  .premium-shadow {
-    box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.1);
+  /* Gold divider line */
+  .gold-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(var(--secondary)), transparent);
+  }
+
+  /* Premium card hover */
+  .card-hover { @apply transition-all duration-500; }
+  .card-hover:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 32px 64px -16px rgba(0,0,0,0.14), 0 0 0 1px hsl(var(--secondary)/20%);
   }
 }
 
+/* === Arabic / RTL Visual Scaling === */
+[dir="rtl"] {
+  --ar-scale: 1.04; /* Subtler scaling */
+}
 
+/* Global RTL Font */
+[dir="rtl"], [dir="rtl"] body, [dir="rtl"] * {
+  font-family: 'Almarai', sans-serif !important;
+}
+
+/* Specific scaling for Arabic to avoid "WTF" huge text */
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3 {
+  line-height: 1.25;
+}
+
+/* Scale DOWN large headings in Arabic as they naturally look bigger */
+[dir="rtl"] .text-8xl, [dir="rtl"] .text-\[8xl\] { font-size: 5rem !important; }
+[dir="rtl"] .text-7xl, [dir="rtl"] .text-\[7xl\] { font-size: 4rem !important; }
+[dir="rtl"] .text-6xl, [dir="rtl"] .text-\[6xl\] { font-size: 3.5rem !important; }
+[dir="rtl"] .text-5xl, [dir="rtl"] .text-\[5xl\] { font-size: 2.75rem !important; }
+
+/* Scale UP small text where Arabic is hard to read */
+[dir="rtl"] .text-\[8px\] { font-size: 10px !important; }
+[dir="rtl"] .text-\[9px\] { font-size: 11px !important; }
+[dir="rtl"] .text-\[10px\] { font-size: 12px !important; }
+[dir="rtl"] .text-xs { font-size: 0.85rem !important; }
+[dir="rtl"] .text-sm { font-size: 0.95rem !important; }
+[dir="rtl"] .text-base { font-size: 1.05rem !important; }
+
+/* Disable tracking in Arabic */
+[dir="rtl"] * {
+  letter-spacing: 0 !important;
+}
+
+/* Fix line-height overlaps for Arabic font descenders/ascenders */
+[dir="rtl"] .leading-none,
+[dir="rtl"] .leading-tight,
+[dir="rtl"] .leading-\[0\.9\],
+[dir="rtl"] .leading-\[0\.95\],
+[dir="rtl"] .leading-\[1\.05\] {
+  line-height: 1.35 !important;
+}
+
+/* Scale DOWN large clamp headings in Arabic */
+[dir="rtl"] .text-\[clamp\(4rem\,10vw\,8rem\)\] {
+  font-size: clamp(3rem, 8vw, 5.5rem) !important;
+}
+[dir="rtl"] .text-\[clamp\(2\.8rem\,7vw\,6rem\)\] {
+  font-size: clamp(2rem, 5vw, 4rem) !important;
+}

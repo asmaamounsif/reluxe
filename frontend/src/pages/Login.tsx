@@ -32,7 +32,7 @@ const Login = () => {
             <Lock size={32} />
           </div>
           <div className="space-y-1">
-            <CardTitle className="font-display text-3xl font-black italic">SB Admin</CardTitle>
+            <CardTitle className="font-serif text-3xl font-black">ReLuxe Admin</CardTitle>
             <CardDescription className="font-medium uppercase tracking-[0.2em] text-[10px]">Espace Sécurisé</CardDescription>
           </div>
         </CardHeader>
@@ -56,7 +56,7 @@ const Login = () => {
               Se Connecter
             </Button>
             <p className="text-center text-[10px] text-muted-foreground font-medium uppercase tracking-widest">
-              SB Outlet Vintage Luxury © 2026
+              ReLuxe Vintage Luxury © 2026
             </p>
           </form>
         </CardContent>

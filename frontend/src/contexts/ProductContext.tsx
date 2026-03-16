@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useCallback, useEffect } fr
 import { Product, Category } from '@/types';
 import { toast } from 'sonner';
 import { useAuth } from './AuthContext';
+import { useTranslation } from 'react-i18next';
 
 interface ProductContextType {
   products: Product[];
@@ -20,6 +21,7 @@ export const ProductProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const { token } = useAuth();
+  const { t } = useTranslation();
 
   const fetchProducts = useCallback(async () => {
     try {
@@ -65,15 +67,15 @@ export const ProductProvider: React.FC<{ children: React.ReactNode }> = ({ child
       if (response.ok) {
         const newProduct = await response.json();
         setProducts(prev => [newProduct, ...prev]);
-        toast.success('Article ajouté avec succès');
+        toast.success(t('admin.toast.product_added'));
       } else {
-        toast.error('Erreur lors de l\'ajout de l\'article');
+        toast.error(t('admin.toast.product_add_error'));
       }
     } catch (error) {
       console.error('Error adding product:', error);
-      toast.error('Erreur réseau');
+      toast.error(t('admin.toast.network_error'));
     }
-  }, [token]);
+  }, [token, t]);
 
   const updateProduct = useCallback(async (id: string, updates: Partial<Product>) => {
     try {
@@ -92,15 +94,15 @@ export const ProductProvider: React.FC<{ children: React.ReactNode }> = ({ child
         setProducts(prev =>
           prev.map(p => (p.id === id ? updatedProduct : p))
         );
-        toast.success('Article mis à jour');
+        toast.success(t('admin.toast.product_updated'));
       } else {
-        toast.error('Erreur lors de la mise à jour');
+        toast.error(t('admin.toast.product_update_error'));
       }
     } catch (error) {
       console.error('Error updating product:', error);
-      toast.error('Erreur réseau');
+      toast.error(t('admin.toast.network_error'));
     }
-  }, [token]);
+  }, [token, t]);
 
   const deleteProduct = useCallback(async (id: string) => {
     try {
@@ -114,15 +116,15 @@ export const ProductProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
       if (response.ok) {
         setProducts(prev => prev.filter(p => p.id !== id));
-        toast.success('Article supprimé');
+        toast.success(t('admin.toast.product_deleted'));
       } else {
-        toast.error('Erreur lors de la suppression');
+        toast.error(t('admin.toast.product_delete_error'));
       }
     } catch (error) {
       console.error('Error deleting product:', error);
-      toast.error('Erreur réseau');
+      toast.error(t('admin.toast.network_error'));
     }
-  }, [token]);
+  }, [token, t]);
 
   const getProduct = useCallback(
     (id: string) => products.find(p => p.id === id),

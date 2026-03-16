@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
 import { CartItem, Product } from '@/types';
 import { toast } from 'sonner';
+import { useTranslation } from 'react-i18next';
 
 interface CartContextType {
   items: CartItem[];
@@ -14,6 +15,7 @@ interface CartContextType {
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { t } = useTranslation();
   const [items, setItems] = useState<CartItem[]>(() => {
     const saved = localStorage.getItem('sb-outlet-cart');
     return saved ? JSON.parse(saved) : [];
@@ -25,24 +27,24 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const addItem = useCallback((product: Product) => {
     if (product.status !== 'available') {
-      toast.error('Ce produit n\'est plus disponible');
+      toast.error(t('cart.toast.unavailable'));
       return;
     }
     setItems(prev => {
       const exists = prev.find(i => i.product.id === product.id);
       if (exists) {
-        toast.info('Ce produit est déjà dans votre panier');
+        toast.info(t('cart.toast.already_in_cart'));
         return prev;
       }
-      toast.success('Produit ajouté au panier');
+      toast.success(t('cart.toast.added'));
       return [...prev, { product, quantity: 1 }];
     });
-  }, []);
+  }, [t]);
 
   const removeItem = useCallback((productId: string) => {
     setItems(prev => prev.filter(i => i.product.id !== productId));
-    toast.success('Produit retiré du panier');
-  }, []);
+    toast.success(t('cart.toast.removed'));
+  }, [t]);
 
   const clearCart = useCallback(() => {
     setItems([]);

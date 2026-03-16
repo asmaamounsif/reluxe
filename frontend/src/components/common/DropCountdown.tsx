@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react';
 import { Drop } from '@/types';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 
 interface DropCountdownProps {
   drop: Drop;
 }
 
 const DropCountdown = ({ drop }: DropCountdownProps) => {
+  const { t, i18n } = useTranslation();
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 
   useEffect(() => {
@@ -25,10 +27,10 @@ const DropCountdown = ({ drop }: DropCountdownProps) => {
   }, [drop.launch_date]);
 
   const blocks = [
-    { label: 'Jours', value: timeLeft.days },
-    { label: 'Heures', value: timeLeft.hours },
-    { label: 'Minutes', value: timeLeft.minutes },
-    { label: 'Secondes', value: timeLeft.seconds },
+    { label: t('common.countdown.days'), value: timeLeft.days },
+    { label: t('common.countdown.hours'), value: timeLeft.hours },
+    { label: t('common.countdown.minutes'), value: timeLeft.minutes },
+    { label: t('common.countdown.seconds'), value: timeLeft.seconds },
   ];
 
   return (
@@ -43,9 +45,9 @@ const DropCountdown = ({ drop }: DropCountdownProps) => {
         <div className="absolute top-0 right-0 w-64 h-64 bg-secondary opacity-5 blur-[100px] rounded-full -translate-y-1/2 translate-x-1/2 group-hover:opacity-10 transition-opacity duration-700" />
         
         <div className="relative z-10 flex flex-col items-center">
-          <p className="text-secondary font-black text-[11px] uppercase tracking-[0.4em] mb-4">Prochain Drop</p>
+          <p className="text-secondary font-black text-[11px] uppercase tracking-[0.4em] mb-4">{t('common.countdown.next_drop')}</p>
           <h2 className="font-display text-4xl md:text-6xl font-black mb-10 text-center tracking-tighter">
-            {new Date(drop.launch_date).toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' })}
+            {new Date(drop.launch_date).toLocaleDateString(i18n.language === 'ar' ? 'ar-MA' : i18n.language === 'en' ? 'en-US' : 'fr-FR', { day: '2-digit', month: 'long', year: 'numeric' })}
           </h2>
 
           <div className="flex flex-wrap justify-center gap-6 md:gap-12">

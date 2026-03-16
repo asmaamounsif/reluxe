@@ -4,6 +4,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { CartProvider } from "@/contexts/CartContext";
+import { WishlistProvider } from "@/contexts/WishlistContext";
 import { ProductProvider } from "@/contexts/ProductContext";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { OrderProvider } from "@/contexts/OrderContext";
@@ -28,40 +29,42 @@ const App = () => (
     <TooltipProvider>
       <AuthProvider>
         <ProductProvider>
-          <CartProvider>
-            <OrderProvider>
-              <Toaster />
-              <Sonner />
-              <BrowserRouter>
-              <Routes>
-                {/* Client Pages */}
-                <Route element={<Layout />}>
-                  <Route path="/" element={<Index />} />
-                  <Route path="/catalogue" element={<Catalogue />} />
-                  <Route path="/produit/:id" element={<ProductDetail />} />
-                  <Route path="/panier" element={<Cart />} />
-                  <Route path="/checkout" element={<Checkout />} />
-                  <Route path="/drops" element={<Drops />} />
-                  <Route path="/commandes" element={<OrderTracking />} />
-                </Route>
+          <WishlistProvider>
+            <CartProvider>
+              <OrderProvider>
+                <Toaster />
+                <Sonner />
+                <BrowserRouter>
+                <Routes>
+                  {/* Client Pages */}
+                  <Route element={<Layout />}>
+                    <Route path="/" element={<Index />} />
+                    <Route path="/catalogue" element={<Catalogue />} />
+                    <Route path="/produit/:id" element={<ProductDetail />} />
+                    <Route path="/panier" element={<Cart />} />
+                    <Route path="/checkout" element={<Checkout />} />
+                    <Route path="/drops" element={<Drops />} />
+                    <Route path="/commandes" element={<OrderTracking />} />
+                  </Route>
 
-                {/* Login Page */}
-                <Route path="/login" element={<Login />} />
+                  {/* Login Page */}
+                  <Route path="/login" element={<Login />} />
 
-                {/* Admin Pages (Protected) */}
-                <Route element={
-                  <ProtectedRoute>
-                    <AdminLayout />
-                  </ProtectedRoute>
-                }>
-                  <Route path="/admin" element={<Admin />} />
-                </Route>
-                
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </BrowserRouter>
-            </OrderProvider>
-          </CartProvider>
+                  {/* Admin Pages (Protected) */}
+                  <Route element={
+                    <ProtectedRoute>
+                      <AdminLayout />
+                    </ProtectedRoute>
+                  }>
+                    <Route path="/admin" element={<Admin />} />
+                  </Route>
+                  
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </BrowserRouter>
+              </OrderProvider>
+            </CartProvider>
+          </WishlistProvider>
         </ProductProvider>
       </AuthProvider>
     </TooltipProvider>

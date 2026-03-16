@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 import { Order, OrderStatus } from '@/types';
 import { useAuth } from './AuthContext';
 import { toast } from 'sonner';
+import { useTranslation } from 'react-i18next';
 
 interface OrderContextType {
   orders: Order[];
@@ -19,6 +20,7 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api';
 export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [orders, setOrders] = useState<Order[]>([]);
   const { token, isAuthenticated } = useAuth();
+  const { t } = useTranslation();
 
   const fetchOrders = useCallback(async () => {
     if (!token) return;
@@ -88,13 +90,13 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (response.ok) {
         const updatedOrder = await response.json();
         setOrders(prev => prev.map(o => (o.id === id ? updatedOrder : o)));
-        toast.success('Statut mis à jour');
+        toast.success(t('admin.toast.order_updated'));
       } else {
-        toast.error('Erreur lors de la mise à jour');
+        toast.error(t('admin.toast.order_update_error'));
       }
     } catch (error) {
       console.error('Error updating order:', error);
-      toast.error('Erreur réseau');
+      toast.error(t('admin.toast.network_error'));
     }
   };
 
@@ -110,13 +112,13 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
       if (response.ok) {
         setOrders(prev => prev.filter(o => o.id !== id));
-        toast.success('Commande supprimée');
+        toast.success(t('admin.toast.order_deleted'));
       } else {
-        toast.error('Erreur lors de la suppression');
+        toast.error(t('admin.toast.order_delete_error'));
       }
     } catch (error) {
       console.error('Error deleting order:', error);
-      toast.error('Erreur réseau');
+      toast.error(t('admin.toast.network_error'));
     }
   };
 

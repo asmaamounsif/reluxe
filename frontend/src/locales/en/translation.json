@@ -1,0 +1,316 @@
+{
+  "common": {
+    "premium_vintage": "PREMIUM VINTAGE & SECONDHAND",
+    "currency": "MAD",
+    "countdown": {
+      "next_drop": "NEXT DROP",
+      "days": "Days",
+      "hours": "Hours",
+      "minutes": "Minutes",
+      "seconds": "Seconds"
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "collections": "Collections",
+    "men": "Men",
+    "women": "Women",
+    "kids": "Kids",
+    "accessories": "Accessories",
+    "tracking": "Track Order",
+    "marquee": {
+      "free_shipping": "FREE SHIPPING",
+      "unique_pieces": "ONLY UNIQUE PIECES",
+      "no_restock": "NO RESTOCK",
+      "cod": "CASH ON DELIVERY"
+    }
+  },
+  "footer": {
+    "desc": "An exclusive selection of certified vintage pieces, handpicked for you.",
+    "nav_title": "Navigation",
+    "catalog": "Catalog",
+    "drops": "Latest Drops",
+    "orders": "Track my order",
+    "follow": "Follow us",
+    "delivery_info": "Every piece is carefully authenticated. Free delivery anywhere in Morocco.",
+    "location": "Casablanca, Morocco 🇲🇦",
+    "copyright": "© 2024 ReLuxe Vintage. All Rights Reserved."
+  },
+  "home": {
+    "hero": {
+      "location": "Casablanca, Morocco",
+      "title_a": "A Second",
+      "title_b": "Life.",
+      "subtitle": "Premium Vintage & Secondhand",
+      "limited": "VERY LIMITED EDITIONS.",
+      "btn_explore": "EXPLORE COLLECTIONS",
+      "btn_whatsapp": "CONTACT US ON WHATSAPP",
+      "feature1_val": "100%",
+      "feature1_label": "Unique Pieces",
+      "feature1_desc": "Curated items only",
+      "feature2_val": "24h",
+      "feature2_label": "Confirmation",
+      "feature2_desc": "Order validation",
+      "feature3_val": "COD",
+      "feature3_label": "Cash on Delivery",
+      "feature3_desc": "Payment at reception"
+    },
+    "feature_grid": {
+      "title": "A timeless selection to stand out.",
+      "men_desc": "Vintage jackets, shirts & workwear",
+      "women_desc": "Dresses, suits & secondhand luxury",
+      "acc_desc": "Bags, caps & rarities",
+      "view_all": "FULL CATALOG"
+    },
+    "drops": {
+      "title_html": "Limited Edition <span class=\"text-secondary\">Arrivals.</span>",
+      "p1": "Just like sneakers, our collections arrive in <strong class=\"text-foreground\">drops</strong>. One date, one selection, unique pieces.",
+      "p2": "Once the drop is live, it's first come, first served. Follow us to never miss a thing."
+    },
+    "about": {
+      "subtitle": "OUR STORY",
+      "title": "Vintage, <br /><span class=\"text-secondary italic\">Reinvented.</span>",
+      "p1": "At <strong class=\"font-serif uppercase tracking-wider text-2xl\">ReLuxe</strong>, we don't just sell clothes. We offer <span class=\"text-secondary font-black\">pieces of history</span> — unique items from great houses and premium brands in an exceptional state.",
+      "p2": "Every piece you find here is <strong class=\"font-serif italic text-primary\">unique</strong>. No hidden stock, no restocking possible. Once it's gone, it's gone forever. That's the essence of luxury vintage.",
+      "p3": "Our concept is simple: we curate rare pieces globally — from haute couture to streetwear essentials — to bring you the pinnacle of circular fashion.",
+      "image_badge": "Selection Heritage",
+      "image_title": "Authenticité Garanti"
+    },
+    "how_it_works": {
+      "title": "The ReLuxe Experience",
+      "subtitle": "From discovery to delivery, your premium journey.",
+      "step1_title": "Selection",
+      "step1_desc": "Explore our handpicked unique pieces.",
+      "step2_title": "The Drop",
+      "step2_desc": "Be ready for the weekly launch.",
+      "step3_title": "Order",
+      "step3_desc": "Book your piece in a few clicks.",
+      "step4_title": "Confirmation",
+      "step4_desc": "Fast validation by our experts.",
+      "step5_title": "Delivery",
+      "step5_desc": "Cash on delivery all over Morocco."
+    },
+    "featured": {
+      "subtitle": "Current Selection",
+      "title": "Pieces to Grab.",
+      "explore": "Explore the whole catalog",
+      "empty": "No pieces available at the moment"
+    },
+    "cta": {
+      "subtitle": "ReLuxe — Premium Vintage",
+      "title": "Don't miss the next drop.",
+      "desc": "The best pieces go fast. Join our community to be notified avant-première.",
+      "btn": "JOIN OUTLET GROUP",
+      "catalog_btn": "BROWSE CATALOG",
+      "whatsapp": "WhatsApp Direct",
+      "badges": {
+        "authentic": "Authentic Pieces",
+        "delivery": "Delivery Morocco",
+        "cod": "Cash on Delivery"
+      }
+    }
+  },
+  "wishlist": {
+    "title": "Wishlist",
+    "empty": "Your list is empty",
+    "add_hint": "Add items to find them here later.",
+    "remove": "Remove",
+    "view_product": "View Product",
+    "toast": {
+      "error": "Could not update wishlist.",
+      "network_error": "Network error while updating wishlist."
+    }
+  },
+  "product": {
+    "sold": "Sold",
+    "unique": "Unique",
+    "archived": "Archived",
+    "add_to_cart": "Add to Cart",
+    "add": "Add",
+    "view": "View",
+    "see_product": "View {{name}}",
+    "fav_add": "Add to favorites",
+    "fav_remove": "Remove from favorites"
+  },
+  "product_detail": {
+    "not_found_title": "Treasure not found",
+    "return_catalog": "Return to catalog",
+    "archived": "Archived",
+    "unique_piece": "Unique Piece",
+    "selection": "Selection",
+    "sold_out": "SOLD OUT",
+    "premium_collection": "Premium Collection",
+    "attributes": {
+      "size": "Size",
+      "condition": "Condition",
+      "condition_value": "Excellent — Certified Vintage",
+      "material": "Material",
+      "material_value": "Premium"
+    },
+    "curator_notes": "Curator's Notes",
+    "actions": {
+      "already_adopted": "Already adopted",
+      "grab_piece": "Grab this unique piece",
+      "order_whatsapp": "Order via WhatsApp",
+      "order_msg": "Hello, I would like to order: {{name}} (Ref: {{id}})"
+    },
+    "badges": {
+      "delivery_title": "48H Delivery",
+      "delivery_desc": "Everywhere in Morocco by trusted courier.",
+      "payment_title": "Guaranteed Payment",
+      "payment_desc": "Pay cash on delivery after inspection."
+    },
+    "social_proof": "Join @sb_outlet_dv on Instagram"
+  },
+  "cart": {
+    "title": "Your Cart",
+    "empty": "Your vault is empty",
+    "empty_desc": "Find the unique piece missing from your collection among our premium archives.",
+    "browse": "View collection",
+    "selection": "Selection",
+    "items_selected": "{{count}} piece(s) selected",
+    "remove": "Remove",
+    "size": "Size:",
+    "badges": {
+      "fast_delivery": "Fast Delivery",
+      "authenticity": "Guaranteed Authenticity",
+      "secure": "100% secure order process"
+    },
+    "summary": "Summary",
+    "subtotal": "Subtotal",
+    "delivery_est": "Delivery Estimate",
+    "free_delivery": "Free",
+    "total": "Total",
+    "tax_included": "Taxes included",
+    "checkout_btn": "Pay on delivery",
+    "continue_shopping": "Continue shopping",
+    "toast": {
+      "added": "Item added to cart",
+      "removed": "Item removed from cart",
+      "unavailable": "This product is no longer available",
+      "already_in_cart": "This product is already in your cart"
+    }
+  },
+  "checkout": {
+    "title": "Delivery Details",
+    "subtitle": "Checkout",
+    "form": {
+      "name_label": "Full Name",
+      "name_placeholder": "YOUR NAME",
+      "name_error": "Name is required",
+      "phone_label": "Mobile Number",
+      "phone_placeholder": "06XXXXXXXX",
+      "phone_error": "Invalid Moroccan number",
+      "city_label": "City",
+      "city_placeholder": "CITY",
+      "city_error": "City is required",
+      "address_label": "Delivery Address",
+      "address_placeholder": "N°, STREET, APARTMENT...",
+      "address_error": "Address is required"
+    },
+    "payment_confidential": "Confidential payment\nupon receipt",
+    "processing": "Processing...",
+    "confirm_btn": "Confirm order",
+    "success_msg": "Your order has been successfully sent!",
+    "error_msg": "Error during validation. Please try again.",
+    "summary": {
+      "title": "Your Selection",
+      "subtotal": "Subtotal",
+      "delivery_est": "Delivery Estimate (Morocco)",
+      "free": "Free",
+      "total": "Final Total",
+      "payment_method": "Payment on delivery"
+    },
+    "badges": {
+      "premium_delivery": "Premium Delivery",
+      "premium_delivery_desc": "Check the item upon arrival before paying the delivery agent."
+    },
+    "return_cart": "Return to my cart"
+  },
+  "catalog": {
+    "title_default": "The Collection",
+    "title_fallback": "Catalog",
+    "sort": {
+      "newest": "Newest",
+      "price_asc": "Price Low to High",
+      "price_desc": "Price High to Low"
+    },
+    "eyebrow": "Premium Archives · ReLuxe",
+    "all": "All",
+    "items_count": "{{count}} piece(s)",
+    "empty": {
+      "title": "Coming Soon",
+      "desc": "No pieces available in this category at the moment.",
+      "btn": "View entire collection"
+    }
+  },
+  "tracking": {
+    "subtitle": "Premium Tracking",
+    "title_a": "My",
+    "title_b": "Orders.",
+    "desc": "Enter the phone number used during your order to track the delivery status in real time.",
+    "input_placeholder": "Ex: 0612345678",
+    "btn_track": "Track",
+    "loading": "Searching for your gems...",
+    "not_found": {
+      "title": "Order not found",
+      "desc": "We couldn't find any orders matching this number. Check your number or contact us.",
+      "btn": "Continue shopping"
+    },
+    "history_title": "Your History",
+    "orders_count": "{{count}} order(s)",
+    "order_item": {
+      "current_status": "Current Status",
+      "date": "Date",
+      "articles": "Articles",
+      "shipping_address": "Delivery Address",
+      "delivery": "Delivery",
+      "total": "Total",
+      "payment_method": "Payment on delivery",
+      "brand_fallback": "Brand",
+      "item_fallback": "Item not found"
+    },
+    "status": {
+      "pending": "Waiting for validation",
+      "confirmed": "Order Confirmed",
+      "shipped": "Out for delivery",
+      "delivered": "Order Delivered",
+      "unknown": "Unknown"
+    },
+    "stepper": {
+      "pending": "Waiting",
+      "confirmed": "Confirmed",
+      "shipped": "Out",
+      "delivered": "Delivered"
+    }
+  },
+  "drops": {
+    "eyebrow": "Events",
+    "title": "Drops",
+    "notify_title": "Never miss a drop",
+    "notify_desc": "Sign up to be notified as soon as a new drop goes live.",
+    "notify_placeholder": "Email or phone",
+    "notify_btn": "Notify me",
+    "notify_success": "You'll be notified at the next drop!"
+  },
+  "not_found": {
+    "title": "Oops! Page not found",
+    "return_home": "Return to Home",
+    "desc": "The page you are looking for does not exist."
+  },
+  "admin": {
+    "toast": {
+      "product_added": "Product added successfully",
+      "product_add_error": "Error adding product",
+      "product_updated": "Product updated",
+      "product_update_error": "Error updating product",
+      "product_deleted": "Product deleted",
+      "product_delete_error": "Error deleting product",
+      "order_updated": "Status updated",
+      "order_update_error": "Error updating status",
+      "order_deleted": "Order deleted",
+      "order_delete_error": "Error deleting order",
+      "network_error": "Network error"
+    }
+  }
+}
